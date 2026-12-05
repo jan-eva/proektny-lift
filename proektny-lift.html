@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4762B6">
   <title>Проектный лифт — интерактивный прототип</title>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261205">
   <style>
     :root {
       --sky: #99C5E9;
@@ -939,7 +939,7 @@
   <div class="top-ribbon" aria-hidden="true"></div>
   <header class="site-topbar">
     <div class="site-topbar-inner">
-      <a class="site-brand" href="index.html" aria-label="Проектный лифт, на главную">
+      <a class="site-brand" href="proektny-lift.html" aria-label="Проектный лифт, открыть проекты">
         <span class="rsv-mark" aria-label="Россия — страна возможностей">
           <span class="m1"><b>РОССИЯ —</b></span>
           <span class="m2"><b>СТРАНА</b></span>
@@ -948,19 +948,16 @@
         <span class="site-product"><strong>Проектный лифт</strong><small>задачи · эксперты · результат</small></span>
       </a>
       <nav class="site-nav" aria-label="Разделы сайта">
-        <a href="index.html" data-site-link="index">Главная</a>
         <a href="proektny-lift.html" data-site-link="proektny-lift">Проектный лифт</a>
         <a href="stena-obmena.html" data-site-link="stena-obmena">Стена обмена</a>
-        <a href="zakazchik.html" data-site-link="zakazchik">Заказчики</a>
       </nav>
       <div class="site-actions">
         <label class="sr-only" for="globalRoleSelect">Роль</label>
         <select class="role-select" id="globalRoleSelect">
           <option value="expert">Я — Эксперт</option>
           <option value="customer">Я — Заказчик</option>
-          <option value="curator">Я — Куратор</option>
         </select>
-        <div class="site-avatar" title="Открыть профиль — Алексей Петров" data-view="profile" role="button" tabindex="0" style="cursor:pointer">АП</div>
+        <div class="site-avatar" title="Открыть профиль — Евгений Моисеев" data-view="profile" role="button" tabindex="0" style="cursor:pointer">ЕМ</div>
       </div>
     </div>
   </header>
@@ -972,7 +969,6 @@
         <button class="nav-btn" data-view="tasks">Банк задач</button>
         <button class="nav-btn" data-view="projects">Проекты</button>
         <button class="nav-btn" data-view="experts">Эксперты</button>
-        <button class="nav-btn" data-view="customers">Заказчики</button>
       </nav>
     </div>
   </div>
@@ -1014,20 +1010,7 @@
 
       <div class="content-grid" id="dashboardPrimaryGrid">
         <div class="task-list" id="recommendedTasks"></div>
-        <aside class="card progress-card" id="dashboardSidebar">
-          <div class="progress-head">
-            <div><span class="tag green">В работе</span><h3>Цифровой маршрут промышленной кооперации</h3><p>Проект №PL-0241 · дедлайн 28 ноября</p></div>
-            <div class="progress-ring" style="--p:64"><span>64%</span></div>
-          </div>
-          <div class="mini-timeline">
-            <div class="mini-row"><span>Диагностика</span><div class="mini-bar"><span style="width:100%"></span></div><b>100</b></div>
-            <div class="mini-row"><span>Проектирование</span><div class="mini-bar"><span style="width:80%"></span></div><b>80</b></div>
-            <div class="mini-row"><span>Пилот</span><div class="mini-bar"><span style="width:42%"></span></div><b>42</b></div>
-            <div class="mini-row"><span>Оценка эффекта</span><div class="mini-bar"><span style="width:8%"></span></div><b>8</b></div>
-          </div>
-          <div class="next-step"><small>Ближайшая контрольная точка · 18 октября</small><strong>Согласовать состав предприятий пилота</strong></div>
-          <button class="btn btn-soft" style="width:100%;margin-top:14px" data-go="projects">Открыть проект</button>
-        </aside>
+        <aside class="card progress-card" id="dashboardSidebar"></aside>
       </div>
 
       <div class="section-head" id="dashboardSecondaryHead">
@@ -1041,9 +1024,9 @@
       <div class="page-title"><div><span class="eyebrow" id="tasksEyebrow" style="color:var(--blue)">банк задач</span><h1 id="tasksTitle">Задачи, готовые к работе</h1><p id="tasksSubtitle">Каждая карточка содержит источник, ожидаемый результат, ресурсы, KPI и четыре проверки зрелости.</p></div></div>
       <div class="card filters" aria-label="Фильтры банка задач">
         <div class="search-wrap"><label class="sr-only" for="taskSearch">Поиск</label><input class="field" id="taskSearch" type="search" placeholder="Поиск по задаче, компетенции или документу"></div>
-        <select class="field" id="sectorFilter" aria-label="Отрасль"><option value="all">Все отрасли</option><option value="industry">Промышленность</option><option value="city">Городская среда</option><option value="health">Здравоохранение</option><option value="education">Образование</option><option value="ecology">Экология</option></select>
-        <select class="field" id="regionFilter" aria-label="Регион"><option value="all">Все регионы</option><option value="federal">Федеральный уровень</option><option value="northwest">Северо-Запад</option><option value="volga">Поволжье</option><option value="siberia">Сибирь</option><option value="south">Юг</option></select>
-        <select class="field" id="statusFilter" aria-label="Статус"><option value="all">Все статусы</option><option value="planned">Открыта</option><option value="urgent">Срочная</option><option value="team">Нужна команда</option></select>
+        <select class="field" id="sectorFilter" aria-label="Отрасль"><option value="all">Все отрасли</option><option value="culture">Культура</option><option value="social">Семейная политика</option><option value="health">Здравоохранение</option><option value="digital">Цифровое управление</option><option value="governance">Государственное управление</option><option value="education">Образование</option></select>
+        <select class="field" id="regionFilter" aria-label="Регион"><option value="all">Все уровни</option><option value="yaro">Ярославская область</option><option value="regional">Региональный уровень</option><option value="federal">Федеральный уровень</option></select>
+        <select class="field" id="statusFilter" aria-label="Статус"><option value="all">Все статусы</option><option value="planned">Открыта</option><option value="working">В работе · демонстрация</option><option value="team">Нужна команда</option></select>
         <button class="btn btn-soft btn-small" id="resetFilters">Сбросить</button>
       </div>
       <div class="result-count" id="taskResultCount" aria-live="polite"></div>
@@ -1053,18 +1036,9 @@
 
     <section class="view" id="view-projects" hidden>
       <div class="page-title"><div><span class="eyebrow" id="projectsEyebrow" style="color:var(--blue)">рабочее пространство</span><h1 id="projectsTitle">Ход проекта</h1><p id="projectsSubtitle">Канбан — для ежедневной работы, диаграмма Ганта — для сроков, зависимостей и контрольных точек.</p></div></div>
-      <div class="card project-header">
-        <div class="project-title-row">
-          <div class="project-icon">↗</div>
-          <div><div class="tag-row"><span class="tag green">В работе</span><span class="tag gray">PL-0241</span><span class="tag amber">Риск: средний</span></div><h2>Цифровой маршрут промышленной кооперации</h2><p>Заказчик: Министерство промышленности региона · Куратор: Мария Соколова</p></div>
-        </div>
-        <div class="project-rating-grid">
-          <div class="rating-box"><small>Проект</small><strong>★ 4,7</strong></div>
-          <div class="rating-box"><small>Заказчик</small><strong>★ 4,8</strong></div>
-          <div class="rating-box"><small>Команда</small><strong>★ 4,9</strong></div>
-        </div>
-      </div>
-
+      <div class="project-catalog" id="projectCards"></div>
+      <div class="project-selector" id="projectWorkspaceStart"><label for="projectSelect">Рабочее пространство проекта</label><select class="field" id="projectSelect"></select></div>
+      <div class="card project-header"></div>
       <div class="project-layout">
         <div class="card workspace">
           <div class="workspace-toolbar">
@@ -1077,58 +1051,22 @@
 
           <div id="workspace-kanban">
             <p class="sr-only">Карточки можно перетаскивать между колонками.</p>
-            <div class="kanban" id="kanbanBoard">
-              <section class="kanban-column" data-column="plan"><header class="kanban-head"><span>Запланировано</span><span class="kanban-count">3</span></header><div class="kanban-cards">
-                <article class="kanban-card" draggable="true"><span class="tag gray">Аналитика</span><h4>Согласовать методику отбора предприятий</h4><footer><span>до 20 окт.</span><span class="tiny-avatar">ЕК</span></footer></article>
-                <article class="kanban-card" draggable="true"><span class="tag gray">Данные</span><h4>Подготовить перечень доступных реестров</h4><footer><span>до 22 окт.</span><span class="tiny-avatar">АИ</span></footer></article>
-                <article class="kanban-card" draggable="true"><span class="tag gray">Право</span><h4>Проверить условия обмена сведениями</h4><footer><span>до 24 окт.</span><span class="tiny-avatar">ОС</span></footer></article>
-              </div></section>
-              <section class="kanban-column" data-column="doing"><header class="kanban-head"><span>В работе</span><span class="kanban-count">3</span></header><div class="kanban-cards">
-                <article class="kanban-card" draggable="true"><span class="tag amber">Приоритет</span><h4>Интервью с пятью промышленными предприятиями</h4><footer><span>4/5 готово</span><span class="tiny-avatar">АП</span></footer></article>
-                <article class="kanban-card" draggable="true"><span class="tag gray">UX</span><h4>Прототип маршрута кооперации</h4><footer><span>до 18 окт.</span><span class="tiny-avatar">НК</span></footer></article>
-                <article class="kanban-card" draggable="true"><span class="tag gray">KPI</span><h4>Расчёт базовых значений показателей</h4><footer><span>до 19 окт.</span><span class="tiny-avatar">МЛ</span></footer></article>
-              </div></section>
-              <section class="kanban-column" data-column="review"><header class="kanban-head"><span>На проверке</span><span class="kanban-count">2</span></header><div class="kanban-cards">
-                <article class="kanban-card" draggable="true"><span class="tag green">Результат</span><h4>Карта заинтересованных сторон</h4><footer><span>заказчик</span><span class="tiny-avatar">АП</span></footer></article>
-                <article class="kanban-card" draggable="true"><span class="tag green">Результат</span><h4>Отчёт по барьерам кооперации</h4><footer><span>куратор</span><span class="tiny-avatar">ЕК</span></footer></article>
-              </div></section>
-              <section class="kanban-column" data-column="done"><header class="kanban-head"><span>Готово</span><span class="kanban-count">3</span></header><div class="kanban-cards">
-                <article class="kanban-card" draggable="true"><span class="tag green">Принято</span><h4>Паспорт проекта и критерии успеха</h4><footer><span>8 окт.</span><span class="tiny-avatar">МС</span></footer></article>
-                <article class="kanban-card" draggable="true"><span class="tag green">Принято</span><h4>План коммуникаций</h4><footer><span>9 окт.</span><span class="tiny-avatar">НК</span></footer></article>
-                <article class="kanban-card" draggable="true"><span class="tag green">Принято</span><h4>Реестр рисков v1</h4><footer><span>10 окт.</span><span class="tiny-avatar">АП</span></footer></article>
-              </div></section>
-            </div>
+            <div class="kanban" id="kanbanBoard"></div>
           </div>
 
           <div id="workspace-gantt" hidden>
             <div class="gantt-wrap">
-              <div class="gantt" aria-label="Диаграмма Ганта по неделям">
-                <div class="g-head">Работа / неделя</div><div class="g-head">1</div><div class="g-head">2</div><div class="g-head">3</div><div class="g-head">4</div><div class="g-head">5</div><div class="g-head">6</div><div class="g-head">7</div><div class="g-head">8</div><div class="g-head">9</div><div class="g-head">10</div><div class="g-head">11</div><div class="g-head">12</div>
-                <div class="g-name">Диагностика</div><div class="g-cell" style="grid-column:2 / 14"><span class="g-bar blue" style="left:0;width:25%">Диагностика · 100%</span></div>
-                <div class="g-name">Проектирование</div><div class="g-cell" style="grid-column:2 / 14"><span class="g-bar violet" style="left:16.67%;width:33.33%">Проектирование · 80%</span></div>
-                <div class="g-name">Пилот</div><div class="g-cell" style="grid-column:2 / 14"><span class="g-bar coral" style="left:41.67%;width:41.66%">Пилот · 42%</span></div>
-                <div class="g-name">Оценка эффекта</div><div class="g-cell" style="grid-column:2 / 14"><span class="g-bar green" style="left:75%;width:25%">Оценка эффекта</span></div>
-                <div class="g-name">Публичный кейс</div><div class="g-cell" style="grid-column:2 / 14"><span class="g-bar blue" style="left:91.67%;width:8.33%">Кейс</span></div>
-              </div>
+              <div class="gantt" aria-label="План проекта по месяцам"></div>
             </div>
           </div>
         </div>
 
-        <aside class="side-panel">
-          <section class="card side-card"><h3>Контрольные точки</h3>
-            <div class="milestone"><span class="milestone-dot">✓</span><div><strong>Паспорт проекта утверждён</strong><small>8 октября</small></div></div>
-            <div class="milestone"><span class="milestone-dot">✓</span><div><strong>Диагностика завершена</strong><small>14 октября</small></div></div>
-            <div class="milestone pending"><span class="milestone-dot">3</span><div><strong>Состав пилота согласован</strong><small>18 октября</small></div></div>
-            <div class="milestone pending"><span class="milestone-dot">4</span><div><strong>Запуск пилота</strong><small>1 ноября</small></div></div>
-          </section>
-          <section class="card side-card"><h3>Риски и решения</h3><div class="risk"><strong>Доступ к отраслевым данным</strong>Решение: обезличенная выгрузка и отдельное соглашение о доступе. Владелец: заказчик.</div><button class="link-btn" style="margin-top:9px" data-demo="risk">Открыть реестр рисков →</button></section>
-          <section class="card side-card"><h3>Обратная связь</h3><p style="color:var(--muted);font-size:12px">После каждой контрольной точки стороны фиксируют качество результата, взаимодействия и прозрачность.</p><button class="btn btn-soft" style="width:100%" id="openRating">Оценить этап</button></section>
-        </aside>
+        <aside class="side-panel"></aside>
       </div>
     </section>
 
     <section class="view" id="view-profile" hidden>
-      <div class="page-title"><div><span class="eyebrow" style="color:var(--blue)">мой профиль</span><h1>Алексей Петров — профиль эксперта</h1><p>Проверенные проекты, вклад в сообщество, компетенции, доступность и аудит потенциала.</p></div></div>
+      <div class="page-title"><div><span class="eyebrow" style="color:var(--blue)">мой профиль</span><h1>Евгений Моисеев — профиль эксперта</h1><p>Проверенные проекты, вклад в сообщество, компетенции, доступность и аудит потенциала.</p></div></div>
 
       <nav class="segmented" aria-label="Разделы профиля" style="margin-top:16px;display:inline-flex">
         <button type="button" onclick="document.getElementById('expertProfileAnchor').scrollIntoView({behavior:'smooth',block:'start'})">Профиль</button>
@@ -1138,9 +1076,9 @@
       </nav>
 
       <div class="card profile-hero" id="expertProfileAnchor" style="margin-top:14px;scroll-margin-top:90px">
-        <div class="profile-avatar">АП</div>
-        <div class="profile-copy"><div class="tag-row"><span class="tag green">Профиль подтверждён</span><span class="tag gray">Санкт-Петербург</span></div><h2>Алексей Петров</h2><p>Стратегические проекты · промышленная политика · цифровая трансформация</p><div class="skill-row"><span class="tag">Управление проектами</span><span class="tag">Аналитика</span><span class="tag">Публичный сектор</span><span class="tag">Фасилитация</span></div></div>
-        <div class="profile-score"><small>Рейтинг эксперта</small><strong>★ 4,91</strong><span>37 проверенных отзывов · 12 проектов</span></div>
+        <div class="profile-avatar">ЕМ</div>
+        <div class="profile-copy"><span class="tag gray">Демонстрационный профиль</span><h2>Евгений Моисеев</h2><p>Заполните профессиональный опыт и реализованные проекты.</p></div>
+        <div class="profile-score"><small>Оценка по проектам</small><strong>—</strong><span>После выполнения и приёмки результата</span></div>
       </div>
 
       <section class="card" id="expertExperienceAnchor" style="padding:22px;margin-top:18px;scroll-margin-top:90px">
@@ -1155,17 +1093,17 @@
 
       <div class="profile-layout">
         <section class="card activity-card">
-          <div class="activity-head"><div><h3>Вклад за последние 12 месяцев</h3><p>Результаты, экспертные проверки, наставничество и помощь другим командам.</p></div><span class="tag green">286 вкладов</span></div>
+          <div class="activity-head"><div><h3>Вклад за последние 12 месяцев</h3><p>Результаты, экспертные проверки, наставничество и помощь другим командам.</p></div><span class="tag gray">История пока не заполнена</span></div>
           <div class="heat-scroll"><div class="heatmap" id="heatmap" aria-label="Календарь активности эксперта"></div></div>
           <div class="heat-legend"><span>меньше</span><span class="legend-cell" style="background:#EDF1F5"></span><span class="legend-cell" style="background:rgba(153,197,233,.72)"></span><span class="legend-cell" style="background:rgba(71,98,182,.58)"></span><span class="legend-cell" style="background:rgba(71,98,182,.88)"></span><span class="legend-cell" style="background:var(--deep)"></span><span>больше</span></div>
-          <div class="activity-stats"><div class="activity-stat"><strong>12</strong><span>проектов</span></div><div class="activity-stat"><strong>31</strong><span>результат</span></div><div class="activity-stat"><strong>18</strong><span>экспертиз</span></div><div class="activity-stat"><strong>7</strong><span>наставничеств</span></div></div>
+          <div class="activity-stats"><div class="activity-stat"><strong>—</strong><span>проектов</span></div><div class="activity-stat"><strong>—</strong><span>результат</span></div><div class="activity-stat"><strong>—</strong><span>экспертиз</span></div><div class="activity-stat"><strong>—</strong><span>наставничеств</span></div></div>
         </section>
-        <aside class="card audit-card" id="expertAuditAnchor" style="scroll-margin-top:90px"><div class="tag green" id="auditUpdatedTag">Аудит обновлён 5 дней назад</div><h3 style="margin-top:14px">Аудит потенциала <small style="display:block;color:var(--muted);font-weight:600;font-size:11px;text-transform:none;letter-spacing:0">анкета для дальнейшего развития</small></h3><p>Самооценка сопоставлена с проверенными результатами и отзывами.</p>
-          <div class="audit-row"><div class="audit-line"><span>Ясность цели</span><b id="scorePurposeVal">92%</b></div><div class="audit-track"><span id="scorePurposeBar" style="width:92%"></span></div></div>
-          <div class="audit-row"><div class="audit-line"><span>Работа со сложными задачами</span><b id="scoreChallengeVal">86%</b></div><div class="audit-track"><span id="scoreChallengeBar" style="width:86%"></span></div></div>
-          <div class="audit-row"><div class="audit-line"><span>Взаимодействие с людьми</span><b id="scoreConnectionVal">89%</b></div><div class="audit-track"><span id="scoreConnectionBar" style="width:89%"></span></div></div>
-          <div class="audit-row"><div class="audit-line"><span>Правовые рамки</span><b>61%</b></div><div class="audit-track"><span style="width:61%"></span></div></div>
-          <div class="development-note" id="developmentNote"><strong>Зона развития:</strong> нормативное проектирование. Рекомендованы наставник и две задачи с юридическим куратором.</div>
+        <aside class="card audit-card" id="expertAuditAnchor" style="scroll-margin-top:90px"><div class="tag green" id="auditUpdatedTag">Аудит пока не пройден</div><h3 style="margin-top:14px">Аудит потенциала <small style="display:block;color:var(--muted);font-weight:600;font-size:11px;text-transform:none;letter-spacing:0">анкета для дальнейшего развития</small></h3><p>Прообраз дополнительной оценки резервистов и подготовки индивидуального плана развития.</p>
+          <div class="audit-row"><div class="audit-line"><span>Ясность цели</span><b id="scorePurposeVal">—</b></div><div class="audit-track"><span id="scorePurposeBar" style="width:0%"></span></div></div>
+          <div class="audit-row"><div class="audit-line"><span>Работа со сложными задачами</span><b id="scoreChallengeVal">—</b></div><div class="audit-track"><span id="scoreChallengeBar" style="width:0%"></span></div></div>
+          <div class="audit-row"><div class="audit-line"><span>Взаимодействие с людьми</span><b id="scoreConnectionVal">—</b></div><div class="audit-track"><span id="scoreConnectionBar" style="width:0%"></span></div></div>
+          <div class="audit-row"><div class="audit-line"><span>Правовые рамки</span><b>—</b></div><div class="audit-track"><span style="width:0%"></span></div></div>
+          <div class="development-note" id="developmentNote"><strong>Зона развития:</strong> заполните аудит, чтобы сформировать рекомендации для индивидуального плана развития.</div>
           <button class="btn btn-blue btn-small" style="width:100%;margin-top:14px" id="openSurveyBtn" data-demo="audit">Пройти аудит потенциала</button>
         </aside>
       </div>
@@ -1187,18 +1125,13 @@
     </section>
 
     <section class="view" id="view-experts" hidden>
-      <div class="page-title"><div><span class="eyebrow" id="expertsEyebrow" style="color:var(--blue)">подбор команды</span><h1 id="expertsTitle">Эксперты, готовые к проекту</h1><p id="expertsSubtitle">Сравнивайте подтверждённый опыт, рейтинги, вклад и доступность коллег.</p></div></div>
-      <div class="section-head"><div><h2>Каталог экспертов</h2><p>Фильтрация по компетенциям, подтверждённым результатам и доступности.</p></div><button class="btn btn-soft btn-small" data-demo="expertFilter">Настроить подбор</button></div>
+      <div class="page-title"><div><span class="eyebrow" id="expertsEyebrow" style="color:var(--blue)">подбор команды</span><h1 id="expertsTitle">Эксперты, готовые к проекту</h1><p id="expertsSubtitle">Откройте публичные профили участников и сравните профессиональный опыт.</p></div></div>
+      <div class="section-head"><div><h2>Каталог экспертов</h2><p>Единый каталог экспертов проекта.</p></div><button class="btn btn-soft btn-small" data-demo="expertFilter">Настроить подбор</button></div>
       <div class="directory-grid" id="expertDirectory"></div>
     </section>
 
-    <section class="view" id="view-customers" hidden>
-      <div class="page-title"><div><span class="eyebrow" style="color:var(--blue)">заказчики</span><h1>Ведомства, компании и лидеры, разместившие задачи</h1><p>Каждая задача трассируется к официальному источнику и имеет понятного заказчика — у него есть публичная страница со статистикой и списком задач.</p></div></div>
-      <div class="section-head"><div><h2>Каталог заказчиков</h2><p>Откройте страницу заказчика, чтобы увидеть все его задачи и подтверждённый эффект.</p></div></div>
-      <div class="directory-grid" id="customerDirectory"></div>
-    </section>
 
-    <div class="prototype-note">Учебный интерактивный прототип для магистерского диплома. Данные, организации, рейтинги и проекты вымышлены; интерфейс не является официальным ресурсом АНО «Россия — страна возможностей».</div>
+    <div class="prototype-note">Прототип «Проектный лифт». Содержание задач взято из предоставленных карточек; указанные ведомства — предполагаемые заказчики. Статусы работы и составы команд показаны для демонстрации.</div>
   </main>
 
   <div class="drawer-backdrop" id="taskDrawer" aria-hidden="true">
@@ -1209,12 +1142,12 @@
         <div class="detail-grid" id="drawerMeta"></div>
         <h3>Карточка задачи</h3>
         <div class="question-list" id="drawerQuestions"></div>
-        <h3 style="margin-top:24px">Проверки зрелости</h3>
-        <div class="maturity"><div class="check">Законность</div><div class="check">Согласованность</div><div class="check">Трассируемость</div><div class="check">Ресурсность</div></div>
+        <h3 style="margin-top:24px">Перед запуском</h3>
+        <p class="source-note">Заказчик уточняет ресурсы, согласования и условия запуска перед началом работ.</p>
         <h3 style="margin-top:24px">Заказчик</h3>
-        <div class="customer-box"><div><a id="drawerCustomer" href="zakazchik.html" style="color:var(--deep);font-weight:800;text-decoration:none"></a><div class="rating"><span class="stars">★★★★★</span><span id="drawerCustomerRating"></span><span class="count">проверено</span></div></div><span class="tag green">Личность подтверждена</span></div>
+        <div class="customer-box"><div><a id="drawerCustomer" href="zakazchik.html" style="color:var(--deep);font-weight:800;text-decoration:none"></a><div class="rating"><span id="drawerCustomerRating"></span></div></div></div>
       </div>
-      <div class="drawer-footer"><div class="rating"><span class="stars">★★★★★</span><span id="drawerProjectRating"></span><span class="count">рейтинг задачи</span></div><button class="btn btn-blue" id="applyTask">Хочу взять задачу</button></div>
+      <div class="drawer-footer"><div class="rating"><span id="drawerProjectRating"></span><span class="count">рейтинг задачи</span></div><button class="btn btn-blue" id="applyTask">Хочу взять задачу</button></div>
     </aside>
   </div>
 
@@ -1402,177 +1335,22 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/site-nav.js"></script>
+  <script src="assets/site-nav.js?v=20261205"></script>
+<script src="assets/project-data.js?v=20261205"></script>
   <script>
-    const tasks = [
-      {
-        id: 'PL-0318', sector: 'industry', region: 'northwest', status: ['planned','team'], accent: 'var(--blue)', match: 94,
-        tags: ['Промышленность','Северо-Запад','Команда 4–6 чел.'],
-        title: 'Локализация судоремонта и запуск пилота с предприятием',
-        summary: 'Подготовить программу локализации судоремонта в регионе и довести её до пилотного запуска на одном предприятии.',
-        source: 'Региональная промышленная стратегия', term: '6 месяцев', level: 'Региональная', rating: '4,8', customerRating: '4,9', reviews: 14,
-        customerId: 'komitet-promyshlennosti',
-        customer: 'Комитет промышленной политики региона', resource: 'Данные предприятий, экспертиза, связь с отраслью',
-        reason: 'Опыт в промышленной политике и запуске межведомственных проектов',
-        questions: [
-          ['Что нужно сделать?', 'Разработать программу локализации судоремонта и запустить пилот с одним предприятием.'],
-          ['Зачем это нужно?', 'Большая часть судов ремонтируется за пределами региона; теряются заказы, компетенции и рабочие места.'],
-          ['Какой результат ждёте?', 'Программа, запущенный пилот и обоснование для регионального бюджета.'],
-          ['Какие ресурсы готовы дать?', 'Данные предприятий, связь с профильным департаментом и отраслевую экспертизу.'],
-          ['К какому сроку?', 'Шесть месяцев с даты утверждения паспорта проекта.'],
-          ['Правовые рамки', 'Региональная стратегия промышленного развития и применимые нормы закупок и господдержки.'],
-          ['Как поймёте, что получилось?', 'Пилот запущен, программа принята, бюджетное обоснование подготовлено.']
-        ]
-      },
-      {
-        id: 'PL-0342', sector: 'city', region: 'volga', status: ['planned','urgent'], accent: 'var(--coral)', match: 89,
-        tags: ['Городская среда','Поволжье','Срочно'],
-        title: 'Сократить срок согласования сезонных городских маршрутов',
-        summary: 'Пересобрать процесс согласования маршрутов так, чтобы сократить цикл с 45 до 20 рабочих дней.',
-        source: 'Наказ жителей №1472', term: '12 недель', level: 'Муниципальная', rating: '4,6', customerRating: '4,7', reviews: 9,
-        customerId: 'administraciya-gorokruga',
-        customer: 'Администрация городского округа', resource: 'Доступ к процессам, рабочая группа, данные обращений',
-        reason: 'Подходит опыт процессного анализа и фасилитации',
-        questions: [
-          ['Что нужно сделать?', 'Описать текущий процесс, устранить дублирование и внедрить цифровой маршрут согласования.'],
-          ['Зачем это нужно?', 'Долгие согласования снижают доступность транспорта в сезон и вызывают повторные обращения жителей.'],
-          ['Какой результат ждёте?', 'Новый регламент, прототип цифрового маршрута и измеренный пилот.'],
-          ['Какие ресурсы готовы дать?', 'Рабочую группу, данные обращений, доступ к исполнителям процесса.'],
-          ['К какому сроку?', 'Двенадцать недель.'],
-          ['Правовые рамки', 'Муниципальные регламенты и требования к организации перевозок.'],
-          ['Как поймёте, что получилось?', 'Медианный срок согласования не более 20 рабочих дней.']
-        ]
-      },
-      {
-        id: 'PL-0291', sector: 'health', region: 'siberia', status: ['planned','team'], accent: 'var(--violet)', match: 86,
-        tags: ['Здравоохранение','Сибирь','Нужна команда'],
-        title: 'Маршрут сопровождения пациентов после сложных операций',
-        summary: 'Создать единый маршрут взаимодействия пациента, поликлиники, стационара и социальной службы.',
-        source: 'Региональная программа здравоохранения', term: '5 месяцев', level: 'Региональная', rating: '4,9', customerRating: '4,8', reviews: 21,
-        customerId: 'minzdrav-regiona',
-        customer: 'Министерство здравоохранения региона', resource: 'Экспертная группа, данные обезличенной аналитики, площадка пилота',
-        reason: 'Совпадение по компетенции «межведомственное проектирование»',
-        questions: [
-          ['Что нужно сделать?', 'Спроектировать и испытать маршрут сопровождения пациента после выписки.'],
-          ['Зачем это нужно?', 'Часть пациентов теряет связь с системой и поздно получает реабилитацию.'],
-          ['Какой результат ждёте?', 'Регламент, цифровая карта маршрута, пилот в двух учреждениях.'],
-          ['Какие ресурсы готовы дать?', 'Экспертов, обезличенную аналитику, пилотные площадки.'],
-          ['К какому сроку?', 'Пять месяцев.'],
-          ['Правовые рамки', 'Медицинская тайна, персональные данные, региональные порядки оказания помощи.'],
-          ['Как поймёте, что получилось?', 'Не менее 80% пациентов проходят первый этап сопровождения в срок.']
-        ]
-      },
-      {
-        id: 'PL-0377', sector: 'education', region: 'federal', status: ['planned'], accent: 'var(--sky)', match: 78,
-        tags: ['Образование','Федеральный уровень','Исследование'],
-        title: 'Модель оценки эффекта проектного обучения в колледжах',
-        summary: 'Разработать измеримую модель оценки и проверить её на выборке образовательных организаций.',
-        source: 'Федеральный проект «Профессионалитет»', term: '4 месяца', level: 'Федеральная', rating: '4,5', customerRating: '4,6', reviews: 7,
-        customerId: 'federalny-proektny-ofis',
-        customer: 'Федеральный проектный офис', resource: 'Данные мониторинга, эксперты, доступ к пилотной выборке',
-        reason: 'Высокое совпадение по аналитике, требуется усиление методологом',
-        questions: [
-          ['Что нужно сделать?', 'Определить показатели, методику измерения и формат регулярного мониторинга.'],
-          ['Зачем это нужно?', 'Текущие показатели описывают активность, но недостаточно отражают образовательный и карьерный эффект.'],
-          ['Какой результат ждёте?', 'Методика, инструмент сбора данных и результаты пилотирования.'],
-          ['Какие ресурсы готовы дать?', 'Мониторинговые данные, экспертов и выборку колледжей.'],
-          ['К какому сроку?', 'Четыре месяца.'],
-          ['Правовые рамки', 'Требования к образовательной статистике и персональным данным.'],
-          ['Как поймёте, что получилось?', 'Методика воспроизводима и принята проектным офисом для следующего цикла.']
-        ]
-      },
-      {
-        id: 'PL-0360', sector: 'ecology', region: 'south', status: ['planned','urgent'], accent: 'var(--green)', match: 82,
-        tags: ['Экология','Юг','Пилот'],
-        title: 'Система раннего выявления несанкционированных свалок',
-        summary: 'Объединить спутниковые снимки, обращения жителей и выездные проверки в единый цикл реагирования.',
-        source: 'Региональный план экологических мероприятий', term: '16 недель', level: 'Региональная', rating: '4,7', customerRating: '4,5', reviews: 11,
-        customerId: 'minprirody-regiona',
-        customer: 'Министерство природных ресурсов региона', resource: 'Геоданные, инспекторы, доступ к пилотной территории',
-        reason: 'Совпадение по управлению данными и межведомственному взаимодействию',
-        questions: [
-          ['Что нужно сделать?', 'Создать процесс выявления, подтверждения и контроля устранения свалок.'],
-          ['Зачем это нужно?', 'Реагирование фрагментировано, а повторные нарушения не отслеживаются системно.'],
-          ['Какой результат ждёте?', 'Рабочий прототип и регламент реагирования на пилотной территории.'],
-          ['Какие ресурсы готовы дать?', 'Геоданные, инспекторов и доступ к пилотной территории.'],
-          ['К какому сроку?', 'Шестнадцать недель.'],
-          ['Правовые рамки', 'Природоохранное законодательство, требования к геоданным и доказательствам нарушения.'],
-          ['Как поймёте, что получилось?', 'Срок от обнаружения до подтверждения сокращён минимум на 40%.']
-        ]
-      },
-      {
-        id: 'PL-0388', sector: 'industry', region: 'federal', status: ['planned','team'], accent: 'var(--deep)', match: 73,
-        tags: ['Технологии','Федеральный уровень','Экспертиза'],
-        title: 'Библиотека типовых сценариев внедрения отечественного ПО',
-        summary: 'Собрать проверенные сценарии миграции и сделать инструмент подбора по отрасли и масштабу организации.',
-        source: 'Национальная цель цифровой трансформации', term: '7 месяцев', level: 'Федеральная', rating: '4,8', customerRating: '4,9', reviews: 18,
-        customerId: 'otraslevoy-centr',
-        customer: 'Отраслевой центр компетенций', resource: 'Доступ к кейсам, экспертный совет, методическая поддержка',
-        reason: 'Подходит инфраструктурный опыт; потребуется архитектор корпоративных систем',
-        questions: [
-          ['Что нужно сделать?', 'Сформировать библиотеку сценариев миграции и интерактивный подборщик.'],
-          ['Зачем это нужно?', 'Организации повторяют одни и те же ошибки и слабо переиспользуют успешные практики.'],
-          ['Какой результат ждёте?', 'Не менее 30 проверенных сценариев и работающий прототип подбора.'],
-          ['Какие ресурсы готовы дать?', 'Кейсы организаций, экспертный совет и методическую поддержку.'],
-          ['К какому сроку?', 'Семь месяцев.'],
-          ['Правовые рамки', 'Требования информационной безопасности и лицензирования ПО.'],
-          ['Как поймёте, что получилось?', 'Не менее пяти организаций используют сценарии в реальных проектах миграции.']
-        ]
-      }
-    ];
+    const tasks = window.ProjectLiftData.tasks;
 
-    const experts = [
-      {initials:'ЕС',name:'Елена Смирнова',role:'Городские проекты',rating:'4,95',projects:16,helped:24,skills:['Фасилитация','Сервисы'],available:'12 ч/нед'},
-      {initials:'МК',name:'Михаил Котов',role:'Промышленная политика',rating:'4,92',projects:14,helped:19,skills:['Стратегия','Инвестиции'],available:'8 ч/нед'},
-      {initials:'АВ',name:'Анна Власова',role:'Социальные проекты',rating:'4,89',projects:11,helped:31,skills:['Impact','Исследования'],available:'10 ч/нед'},
-      {initials:'РН',name:'Роман Нестеров',role:'Цифровая трансформация',rating:'4,86',projects:9,helped:14,skills:['Архитектура','Данные'],available:'6 ч/нед'},
-      {initials:'ОЛ',name:'Ольга Лебедева',role:'Здравоохранение',rating:'4,84',projects:13,helped:22,skills:['Маршруты','KPI'],available:'10 ч/нед'},
-      {initials:'ИД',name:'Илья Данилов',role:'Экология и территории',rating:'4,81',projects:8,helped:17,skills:['Геоданные','Пилоты'],available:'14 ч/нед'}
-    ];
+    const experts = window.ProjectLiftData.experts;
 
-    const customers = [
-      {id:'komitet-promyshlennosti', name:'Комитет промышленной политики региона', type:'РОИВ', sector:'Промышленность', bio:'Отвечает за реализацию региональной промышленной стратегии и запуск пилотов локализации производства совместно с предприятиями.', rating:'4,8', stats:{tasks:9,lifted:11,lifts:4}, taskIds:['PL-0318']},
-      {id:'administraciya-gorokruga', name:'Администрация городского округа', type:'Муниципалитет', sector:'Городская среда', bio:'Отвечает за городские сервисы и исполнение наказов жителей; публикует задачи по сокращению сроков и цифровизации процессов.', rating:'4,6', stats:{tasks:5,lifted:6,lifts:2}, taskIds:['PL-0342']},
-      {id:'minzdrav-regiona', name:'Министерство здравоохранения региона', type:'РОИВ', sector:'Здравоохранение', bio:'Формирует региональную программу здравоохранения и ищет управленцев для меж­ведомственных маршрутов пациентов.', rating:'4,9', stats:{tasks:7,lifted:9,lifts:3}, taskIds:['PL-0291']},
-      {id:'federalny-proektny-ofis', name:'Федеральный проектный офис', type:'ФОИВ', sector:'Образование', bio:'Координирует федеральный проект «Профессионалитет» и подбирает экспертов для оценки эффекта проектного обучения.', rating:'4,5', stats:{tasks:12,lifted:15,lifts:5}, taskIds:['PL-0377']},
-      {id:'minprirody-regiona', name:'Министерство природных ресурсов региона', type:'РОИВ', sector:'Экология', bio:'Отвечает за региональный план экологических мероприятий и контроль за несанкционированными свалками.', rating:'4,7', stats:{tasks:6,lifted:8,lifts:2}, taskIds:['PL-0360']},
-      {id:'otraslevoy-centr', name:'Отраслевой центр компетенций', type:'Корпорация', sector:'Технологии', bio:'Собирает и тиражирует проверенные сценарии цифровой трансформации для организаций реального сектора.', rating:'4,8', stats:{tasks:8,lifted:10,lifts:4}, taskIds:['PL-0388']}
-    ];
 
-    const views = ['dashboard','profile','tasks','projects','experts','customers'];
+    const views = ['dashboard','profile','tasks','projects','experts'];
     let currentRole = 'expert';
     let currentTask = null;
     let toastTimer;
 
     const esc = value => String(value).replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
 
-    function ratingHTML(value, reviews) {
-      return `<span class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span>${esc(value)}</span>${reviews !== undefined ? `<span class="count">(${reviews})</span>` : ''}</span>`;
-    }
 
-    function taskCardHTML(task, compact=false, role=currentRole) {
-      const tagHTML = task.tags.map((t,i) => `<span class="tag ${i===2 && task.status.includes('urgent') ? 'red' : ''}">${esc(t)}</span>`).join('');
-      const score = role === 'customer'
-        ? `${task.reviews}<small>откликов</small>`
-        : role === 'curator'
-          ? `${task.status.includes('urgent') ? '3/4' : '4/4'}<small>проверки</small>`
-          : `${task.match}%<small>совпадение</small>`;
-      const thirdLabel = role === 'customer' ? 'Рейтинг задачи' : role === 'curator' ? 'Рейтинг заказчика' : 'Рейтинг проекта';
-      const thirdValue = role === 'curator' ? ratingHTML(task.customerRating) : ratingHTML(task.rating, task.reviews);
-      const reason = compact && role === 'expert'
-        ? `<strong>Почему подходит:</strong> ${esc(task.reason)}`
-        : role === 'customer'
-          ? `<strong>Статус:</strong> опубликована · ${task.reviews} подтверждённых откликов`
-          : role === 'curator'
-            ? `<strong>Проверка:</strong> ${task.status.includes('urgent') ? 'нужно уточнить ресурсность и срок' : 'четыре фильтра пройдены'}`
-            : `<strong>Источник:</strong> ${esc(task.source)} · <strong>Заказчик:</strong> ${esc(task.customer)}`;
-      return `<article class="card task-card" style="--task-accent:${task.accent}" data-task-id="${task.id}" data-search="${esc((task.title+' '+task.summary+' '+task.tags.join(' ')+' '+task.source).toLowerCase())}" data-sector="${task.sector}" data-region="${task.region}" data-status="${task.status.join(' ')}">
-        <button class="task-open" aria-label="Открыть задачу: ${esc(task.title)}" data-open-task="${task.id}">Открыть</button>
-        <div class="task-top"><div><div class="tag-row">${tagHTML}</div><h3>${esc(task.title)}</h3><p>${esc(task.summary)}</p></div><div class="match-score">${score}</div></div>
-        <div class="task-meta"><div><span class="meta-label">Срок</span><span class="meta-value">${esc(task.term)}</span></div><div><span class="meta-label">Уровень</span><span class="meta-value">${esc(task.level)}</span></div><div><span class="meta-label">${thirdLabel}</span>${thirdValue}</div></div>
-        <div class="task-reason">${reason}</div>
-      </article>`;
-    }
 
     function renderTaskGrid() {
       const grid = document.getElementById('taskGrid');
@@ -1580,17 +1358,7 @@
       applyTaskFilters();
     }
 
-    function renderExperts() {
-      const leaderGrid = document.getElementById('leaderGrid');
-      leaderGrid.innerHTML = experts.slice(0,3).map(m => `<article class="card person-card"><div class="person-top"><div class="person-avatar">${m.initials}</div><div><h3>${m.name}</h3><p>${m.role}</p>${ratingHTML(m.rating)}</div></div><div class="person-stats"><div><strong>${m.projects}</strong>проектов</div><div><strong>${m.helped}</strong>людям помог</div></div></article>`).join('');
 
-      document.getElementById('expertDirectory').innerHTML = experts.map(m => `<article class="card directory-card"><div class="person-top"><div class="person-avatar">${m.initials}</div><div><h3>${m.name}</h3><p>${m.role}</p>${ratingHTML(m.rating)}</div></div><div class="skill-row" style="margin-top:13px">${m.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="availability">Доступен: ${m.available}</div><div class="person-stats"><div><strong>${m.projects}</strong>завершено</div><div><strong>${m.helped}</strong>вкладов в людей</div></div></article>`).join('');
-    }
-
-    function renderCustomers() {
-      const typeColor = {'ФОИВ':'var(--blue)','РОИВ':'var(--violet)','Муниципалитет':'var(--muted)','Корпорация':'var(--amber)'};
-      document.getElementById('customerDirectory').innerHTML = customers.map(c => `<article class="card directory-card"><div class="tag-row"><span class="tag" style="color:#fff;background:${typeColor[c.type] || 'var(--muted)'}">${c.type}</span><span class="tag gray">${c.sector}</span></div><h3 style="margin-top:9px"><a href="zakazchik.html#${c.id}" style="color:inherit;text-decoration:none">${c.name}</a></h3><p style="color:var(--muted);font-size:12px;margin-top:5px">${c.bio}</p><div class="person-stats" style="margin-top:13px"><div><strong>${c.stats.tasks}</strong>задач</div><div><strong>${c.stats.lifted}</strong>поднято экспертов</div><div><strong>${c.stats.lifts}</strong>лифтов</div></div><a class="link-btn" href="zakazchik.html#${c.id}" style="display:inline-block;margin-top:10px">Открыть страницу →</a></article>`).join('');
-    }
 
 
     const roleViews = {
@@ -1635,27 +1403,6 @@
         secondaryTitle: 'Мои активные задачи',
         secondaryText: 'Публикация, сбор откликов и выполнение — в одном контуре.',
         secondaryLink: {label:'Перейти к задачам →', go:'tasks'}
-      },
-      curator: {
-        label: 'Куратор',
-        heroEyebrow: 'портфель задач и проектов',
-        heroTitle: 'Управляйте портфелем. Доводите проекты до эффекта.',
-        heroText: 'Проверяйте зрелость задач, собирайте команды, снимайте риски и следите, чтобы результат дошёл до реального внедрения.',
-        primaryAction: {label:'Открыть портфель →', go:'projects'},
-        secondaryAction: {label:'Очередь модерации', go:'tasks'},
-        nav: {tasks:'Очередь задач', projects:'Портфель', experts:'Эксперты'},
-        stats: [
-          ['На модерации','9','3 решения нужны сегодня','var(--sky)','warn'],
-          ['Активных проектов','24','19 идут по плану','var(--blue)',''],
-          ['Высоких рисков','3','−1 за неделю','var(--violet)',''],
-          ['Эффект подтверждён','68%','по 15 завершённым проектам','var(--coral)','neutral']
-        ],
-        primaryTitle: 'Требуют решения',
-        primaryText: 'Задачи и проекты, где срок, ресурсность или полномочия требуют вмешательства куратора.',
-        primaryLink: {label:'Вся очередь →', go:'tasks'},
-        secondaryTitle: 'Контрольные точки недели',
-        secondaryText: 'Ближайшие решения по портфелю и ответственные за них.',
-        secondaryLink: {label:'Открыть портфель →', go:'projects'}
       }
     };
 
@@ -1673,108 +1420,26 @@
       grid.innerHTML = stats.map(([label,value,delta,accent,tone]) => `<article class="stat-card" style="--accent:${accent}"><span class="stat-label">${esc(label)}</span><strong class="stat-value">${esc(value)}</strong><span class="stat-delta ${tone || ''}">${esc(delta)}</span></article>`).join('');
     }
 
-    function candidateCardHTML(expert, index) {
-      const matches = [96,93,89];
-      const reasons = [
-        'Подтверждён опыт запуска отраслевых пилотов и работы с региональными органами власти.',
-        'Сильный профиль по стратегии, инвестиционным моделям и промышленной кооперации.',
-        'Опыт оценки общественного эффекта и организации межведомственных исследований.'
-      ];
-      return `<article class="card task-card candidate-card" style="--task-accent:${['var(--blue)','var(--violet)','var(--coral)'][index]}">
-        <div class="task-top"><div class="person-top"><div class="person-avatar">${esc(expert.initials)}</div><div class="candidate-copy"><div class="tag-row"><span class="tag green">Профиль подтверждён</span><span class="tag gray">${esc(expert.available)}</span></div><h3>${esc(expert.name)}</h3><p>${esc(expert.role)}</p></div></div><div class="match-score">${matches[index]}%<small>совпадение</small></div></div>
-        <div class="task-meta"><div><span class="meta-label">Рейтинг</span>${ratingHTML(expert.rating)}</div><div><span class="meta-label">Завершено</span><span class="meta-value">${expert.projects} проектов</span></div><div><span class="meta-label">Вклад</span><span class="meta-value">${expert.helped} людям</span></div></div>
-        <div class="task-reason"><strong>Почему подходит:</strong> ${esc(reasons[index])}</div>
-        <div class="dashboard-item-actions"><button class="btn btn-soft btn-small" data-go="experts">Открыть профиль</button><button class="btn btn-blue btn-small" data-demo="inviteExpert">Пригласить</button></div>
-      </article>`;
-    }
 
-    function curatorQueueCardHTML(task, index) {
-      const queue = [
-        {stage:'Юридическая проверка', deadline:'Сегодня, 16:00', issue:'Не указан владелец результата после завершения пилота.', tag:'Срок сегодня', cls:'red', checks:'3/4'},
-        {stage:'Проверка ресурсности', deadline:'Завтра, 12:00', issue:'Нужно подтвердить доступ к обезличенным данным двух учреждений.', tag:'Нужен ответ', cls:'amber', checks:'3/4'},
-        {stage:'Согласование команды', deadline:'18 октября', issue:'Два сильных кандидата; требуется решение по руководителю проекта.', tag:'Выбор команды', cls:'green', checks:'4/4'}
-      ][index];
-      return `<article class="card task-card queue-card" style="--task-accent:${task.accent}">
-        <div class="task-top"><div><div class="tag-row"><span class="tag ${queue.cls}">${queue.tag}</span><span class="tag gray">${esc(task.id)}</span></div><h3>${esc(task.title)}</h3><p>${esc(queue.issue)}</p></div><div class="match-score">${queue.checks}<small>проверки</small></div></div>
-        <div class="task-meta"><div><span class="meta-label">Этап</span><span class="meta-value">${queue.stage}</span></div><div><span class="meta-label">Срок решения</span><span class="meta-value">${queue.deadline}</span></div><div><span class="meta-label">Заказчик</span><span class="meta-value">${esc(task.customer)}</span></div></div>
-        <div class="dashboard-item-actions"><button class="btn btn-blue btn-small" data-open-task="${task.id}">Открыть карточку</button><button class="btn btn-soft btn-small" data-demo="assignCurator">Назначить ответственного</button></div>
-      </article>`;
-    }
 
-    function expertSidebarHTML() {
-      return `<div class="progress-head"><div><span class="tag green">В работе</span><h3>Цифровой маршрут промышленной кооперации</h3><p>Проект №PL-0241 · дедлайн 28 ноября</p></div><div class="progress-ring" style="--p:64"><span>64%</span></div></div>
-        <div class="mini-timeline"><div class="mini-row"><span>Диагностика</span><div class="mini-bar"><span style="width:100%"></span></div><b>100</b></div><div class="mini-row"><span>Проектирование</span><div class="mini-bar"><span style="width:80%"></span></div><b>80</b></div><div class="mini-row"><span>Пилот</span><div class="mini-bar"><span style="width:42%"></span></div><b>42</b></div><div class="mini-row"><span>Оценка эффекта</span><div class="mini-bar"><span style="width:8%"></span></div><b>8</b></div></div>
-        <div class="next-step"><small>Ближайшая контрольная точка · 18 октября</small><strong>Согласовать состав предприятий пилота</strong></div><button class="btn btn-soft" style="width:100%;margin-top:14px" data-go="projects">Открыть проект</button>`;
-    }
 
-    function customerSidebarHTML() {
-      return `<div class="progress-head"><div><span class="tag amber">Сбор откликов</span><h3>Локализация судоремонта</h3><p>Задача PL-0318 · опубликована 3 дня назад</p></div><div class="progress-ring" style="--p:75"><span>12</span></div></div>
-        <div class="portfolio-list"><div class="portfolio-row"><span>Новые отклики</span><strong>5</strong></div><div class="portfolio-row"><span>Опыт подтверждён</span><strong>8 из 12</strong></div><div class="portfolio-row"><span>Требуют ответа</span><strong>3</strong></div></div>
-        <div class="next-step"><small>Следующее действие · до 17 октября</small><strong>Сформировать короткий список и назначить интервью</strong></div><button class="btn btn-blue" style="width:100%;margin-top:14px" data-go="experts">Сравнить экспертов</button>`;
-    }
 
-    function curatorSidebarHTML() {
-      return `<div class="progress-head"><div><span class="tag green">Портфель</span><h3>Состояние активных проектов</h3><p>24 проекта · обновлено сегодня в 10:30</p></div><div class="progress-ring" style="--p:79"><span>79%</span></div></div>
-        <div class="portfolio-list"><div class="portfolio-row"><span>Идут по плану</span><strong>19</strong></div><div class="portfolio-row"><span>Требуют внимания</span><strong>2</strong></div><div class="portfolio-row"><span>Высокий риск</span><strong>3</strong></div></div>
-        <div class="next-step"><small>Совещание портфеля · сегодня, 15:00</small><strong>Решение по доступу к данным и переносу двух этапов</strong></div><button class="btn btn-soft" style="width:100%;margin-top:14px" data-go="projects">Открыть портфель</button>`;
-    }
 
-    function renderCustomerProjects() {
-      const projects = [
-        {title:'Локализация судоремонта', status:'Сбор откликов', cls:'amber', progress:28, date:'Выбор команды · 21 октября', metric:'12 откликов'},
-        {title:'Цифровой маршрут промышленной кооперации', status:'В работе', cls:'green', progress:64, date:'Контрольная точка · 18 октября', metric:'64% готово'},
-        {title:'Модель оценки проектного обучения', status:'На проверке', cls:'', progress:88, date:'Приёмка этапа · 19 октября', metric:'3 результата'}
-      ];
-      return projects.map((p,i)=>`<article class="card person-card project-summary-card"><div class="tag-row"><span class="tag ${p.cls}">${p.status}</span><span class="tag gray">PL-0${318+i*24}</span></div><h3>${p.title}</h3><p>${p.date}</p><div class="mini-bar"><span style="width:${p.progress}%"></span></div><div class="person-stats"><div><strong>${p.progress}%</strong>прогресс</div><div><strong>${p.metric}</strong>состояние</div></div></article>`).join('');
-    }
 
-    function renderCuratorMilestones() {
-      const items = [
-        {title:'Подтвердить ресурсность пилота', project:'Маршрут сопровождения пациентов', date:'Сегодня · 16:00', owner:'Мария Соколова', accent:'var(--coral)', tag:'Решение'},
-        {title:'Утвердить руководителя команды', project:'Локализация судоремонта', date:'18 октября · 12:00', owner:'Андрей Ким', accent:'var(--violet)', tag:'Команда'},
-        {title:'Принять методику оценки эффекта', project:'Проектное обучение в колледжах', date:'19 октября · 15:30', owner:'Елена Орлова', accent:'var(--blue)', tag:'Приёмка'}
-      ];
-      return items.map(item=>`<article class="card person-card milestone-card" style="--task-accent:${item.accent}"><div class="tag-row"><span class="tag">${item.tag}</span><span class="tag gray">${item.date}</span></div><h3>${item.title}</h3><p>${item.project}</p><div class="person-stats"><div><strong>${item.owner}</strong>ответственный</div><button class="link-btn" data-go="projects">Открыть →</button></div></article>`).join('');
-    }
 
-    function renderRolePrimary(role) {
-      const host = document.getElementById('recommendedTasks');
-      if (role === 'customer') {
-        host.innerHTML = experts.slice(0,3).map(candidateCardHTML).join('');
-      } else if (role === 'curator') {
-        host.innerHTML = tasks.slice(0,3).map(curatorQueueCardHTML).join('');
-      } else {
-        host.innerHTML = tasks.slice(0,3).map(t => taskCardHTML(t,true,'expert')).join('');
-      }
-    }
 
-    function renderRoleSecondary(role) {
-      const host = document.getElementById('leaderGrid');
-      if (role === 'customer') {
-        host.innerHTML = renderCustomerProjects();
-      } else if (role === 'curator') {
-        host.innerHTML = renderCuratorMilestones();
-      } else {
-        host.innerHTML = experts.slice(0,3).map(m => `<article class="card person-card"><div class="person-top"><div class="person-avatar">${m.initials}</div><div><h3>${m.name}</h3><p>${m.role}</p>${ratingHTML(m.rating)}</div></div><div class="person-stats"><div><strong>${m.projects}</strong>проектов</div><div><strong>${m.helped}</strong>людям помог</div></div></article>`).join('');
-      }
-    }
 
     function updateRolePageCopy(role) {
       const copy = {
         expert: {
           tasks:['банк задач','Задачи, готовые к работе','Каждая карточка содержит источник, ожидаемый результат, ресурсы, KPI и четыре проверки зрелости.'],
-          projects:['рабочее пространство эксперта','Ход моего проекта','Канбан — для ежедневной работы, диаграмма Ганта — для сроков, зависимостей и контрольных точек.'],
-          experts:['коллеги по программе','Эксперты, готовые к проекту','Сравнивайте подтверждённый опыт, рейтинги, вклад и доступность коллег.']
+          projects:['рабочее пространство эксперта','Мои проекты','Канбан — для ежедневной работы, диаграмма Ганта — для сроков, зависимостей и контрольных точек.'],
+          experts:['коллеги по программе','Эксперты, готовые к проекту','Откройте публичные профили участников и сравните профессиональный опыт.']
         },
         customer: {
           tasks:['задачи заказчика','Мои задачи и отклики','Следите за зрелостью постановки, качеством откликов и переходом задачи в проект.'],
           projects:['контроль результата','Проекты заказчика','Контролируйте сроки, ресурсы, риски и приёмку результата без микроменеджмента команды.'],
-          experts:['подбор команды','Эксперты, готовые к проекту','Сравнивайте подтверждённый опыт, рейтинги, вклад и реальную доступность кандидатов.']
-        },
-        curator: {
-          tasks:['кураторская очередь','Проверка и сопровождение задач','Здесь собраны задачи на модерации, проверке зрелости и согласовании команды.'],
-          projects:['портфель проектов','Сопровождение портфеля','Контролируйте контрольные точки, зависимости, риски и подтверждение общественного эффекта.'],
-          experts:['сообщество экспертов','Эксперты и руководители проектов','Проверенные профили для комплектования команд, наставничества и экспертной оценки.']
+          experts:['подбор команды','Эксперты, готовые к проекту','Откройте публичные профили участников и сравните профессиональный опыт.']
         }
       }[role];
       [['tasks','tasks'],['projects','projects'],['experts','experts']].forEach(([prefix,key])=>{
@@ -1790,9 +1455,7 @@
       if (currentRole === 'customer') {
         apply.textContent = 'Редактировать задачу';
         apply.dataset.roleAction = 'edit';
-      } else if (currentRole === 'curator') {
-        apply.textContent = 'Начать проверку';
-        apply.dataset.roleAction = 'review';
+
       } else {
         apply.textContent = 'Хочу взять задачу';
         apply.dataset.roleAction = 'apply';
@@ -1819,7 +1482,7 @@
       setAction(document.getElementById('dashboardSecondaryLink'), cfg.secondaryLink);
       renderRolePrimary(role);
       renderRoleSecondary(role);
-      document.getElementById('dashboardSidebar').innerHTML = role === 'customer' ? customerSidebarHTML() : role === 'curator' ? curatorSidebarHTML() : expertSidebarHTML();
+      document.getElementById('dashboardSidebar').innerHTML = role === 'customer' ? customerSidebarHTML() : expertSidebarHTML();
       document.querySelector('.nav-btn[data-view="tasks"]').textContent = cfg.nav.tasks;
       document.querySelector('.nav-btn[data-view="projects"]').textContent = cfg.nav.projects;
       document.querySelector('.nav-btn[data-view="experts"]').textContent = cfg.nav.experts;
@@ -1839,44 +1502,7 @@
       history.replaceState(null,'',`#${name}`);
     }
 
-    function applyTaskFilters() {
-      const q = (document.getElementById('taskSearch')?.value || '').trim().toLowerCase();
-      const sector = document.getElementById('sectorFilter')?.value || 'all';
-      const region = document.getElementById('regionFilter')?.value || 'all';
-      const status = document.getElementById('statusFilter')?.value || 'all';
-      const cards = [...document.querySelectorAll('#taskGrid .task-card')];
-      let visible = 0;
-      cards.forEach(card => {
-        const ok = (!q || card.dataset.search.includes(q)) && (sector==='all' || card.dataset.sector===sector) && (region==='all' || card.dataset.region===region) && (status==='all' || card.dataset.status.split(' ').includes(status));
-        card.hidden = !ok;
-        if (ok) visible++;
-      });
-      document.getElementById('taskResultCount').textContent = `Найдено задач: ${visible}`;
-      document.getElementById('taskEmpty').hidden = visible !== 0;
-    }
 
-    function openTask(id) {
-      const task = tasks.find(t => t.id === id);
-      if (!task) return;
-      currentTask = task;
-      document.getElementById('drawerTitle').textContent = task.title;
-      document.getElementById('drawerSummary').textContent = task.summary;
-      document.getElementById('drawerMeta').innerHTML = [
-        ['Источник',task.source],['Срок',task.term],['Уровень',task.level],['Ресурсы',task.resource]
-      ].map(([k,v])=>`<div class="detail-box"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
-      document.getElementById('drawerQuestions').innerHTML = task.questions.map(([q,a],i)=>`<article class="question"><b>${i+1}. ${esc(q)}</b><p>${esc(a)}</p></article>`).join('');
-      const customerLink = document.getElementById('drawerCustomer');
-      customerLink.textContent = task.customer;
-      customerLink.href = task.customerId ? `zakazchik.html#${task.customerId}` : 'zakazchik.html';
-      document.getElementById('drawerCustomerRating').textContent = task.customerRating;
-      document.getElementById('drawerProjectRating').textContent = task.rating;
-      configureTaskDrawerAction();
-      const backdrop = document.getElementById('taskDrawer');
-      backdrop.classList.add('open');
-      backdrop.setAttribute('aria-hidden','false');
-      document.body.style.overflow = 'hidden';
-      setTimeout(()=>document.getElementById('closeDrawer').focus(),120);
-    }
 
     function closeTask() {
       const backdrop = document.getElementById('taskDrawer');
@@ -1894,18 +1520,7 @@
     }
 
     function generateHeatmap() {
-      const heat = document.getElementById('heatmap');
-      let seed = 314159;
-      const rand = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
-      let html = '';
-      for (let i=0;i<364;i++) {
-        const r = rand();
-        let level = '';
-        if (r > .93) level = 'l4'; else if (r > .80) level = 'l3'; else if (r > .61) level = 'l2'; else if (r > .38) level = 'l1';
-        const count = level==='l4'?4:level==='l3'?3:level==='l2'?2:level==='l1'?1:0;
-        html += `<span class="heat-cell ${level}" title="${count} подтверждённых вкладов"></span>`;
-      }
-      heat.innerHTML = html;
+      document.getElementById('heatmap').textContent='Здесь появится история участия в проектах.';
     }
 
     function updateKanbanCounts() {
@@ -1949,6 +1564,10 @@
       });
     }
 
+  </script>
+  <script>document.getElementById("projectSelect").innerHTML=tasks.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("");</script>
+  <script src="assets/lift-workspace.js?v=20261205"></script>
+  <script>
     document.addEventListener('click', e => {
       const nav = e.target.closest('[data-view]');
       if (nav) showView(nav.dataset.view);
@@ -1971,10 +1590,7 @@
       const action = e.currentTarget.dataset.roleAction;
       if (action === 'edit') {
         toast(`Открыт режим редактирования ${currentTask?.id || 'задачи'} — демонстрация прототипа`);
-      } else if (action === 'review') {
-        e.currentTarget.textContent = 'Проверка начата';
-        e.currentTarget.disabled = true;
-        toast(`${currentTask?.id || 'Задача'} добавлена в работу куратора`);
+
       } else {
         e.currentTarget.textContent = 'Заявка отправлена';
         e.currentTarget.disabled = true;
@@ -1991,7 +1607,7 @@
     }));
 
     const ratingModal=document.getElementById('ratingModal');
-    document.getElementById('openRating').addEventListener('click',()=>{ratingModal.classList.add('open');ratingModal.setAttribute('aria-hidden','false');});
+    document.getElementById('openRating')?.addEventListener('click',()=>{ratingModal.classList.add('open');ratingModal.setAttribute('aria-hidden','false');});
     document.getElementById('cancelRating').addEventListener('click',()=>{ratingModal.classList.remove('open');ratingModal.setAttribute('aria-hidden','true');});
     ratingModal.addEventListener('click',e=>{if(e.target===ratingModal){ratingModal.classList.remove('open');ratingModal.setAttribute('aria-hidden','true');}});
     document.getElementById('submitRating').addEventListener('click',()=>{
@@ -2001,11 +1617,8 @@
     });
 
     let expertProfile = {
-      bio: 'Веду проекты цифровой трансформации и промышленной политики на стыке государства и бизнеса. 8 лет в публичном секторе, фокус — межведомственные инициативы с измеримым эффектом.',
-      projects: [
-        { title: 'Цифровой маршрут промышленной кооперации', forWhom: 'Министерство промышленности региона', scale: '5 предприятий, 1 регион' },
-        { title: 'Карта заинтересованных сторон пилота', forWhom: 'Комитет промышленной политики', scale: 'Региональный уровень' }
-      ]
+      bio: 'Расскажите о своём профессиональном опыте и предметной экспертизе.',
+      projects: []
     };
 
     function renderExpertProfile() {
@@ -2290,14 +1903,18 @@
 
     renderTaskGrid();
     renderExperts();
-    renderCustomers();
     generateHeatmap();
-    initKanban();
     initRating();
     RSVNav.initTopbar('proektny-lift');
     applyRole(currentRole, false);
     const initial = location.hash.replace('#','');
-    if (views.includes(initial)) {
+    if (initial.startsWith('project/')) {
+      openProject(decodeURIComponent(initial.slice(8)));
+    } else if (initial.startsWith('expert/')) {
+      showView('experts'); openExpertProfile(initial.slice(7));
+    } else if (initial.startsWith('task/')) {
+      showView('tasks'); openTask(decodeURIComponent(initial.slice(5)));
+    } else if (views.includes(initial)) {
       showView(initial);
     } else if (initial) {
       const target = document.getElementById(initial);

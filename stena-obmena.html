@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4762B6">
   <title>Стена обмена — интерактивный прототип</title>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261205">
   <style>
     :root{
       --sky:#99C5E9; --blue:#4762B6; --violet:#605AA6; --coral:#DC5A5C;
@@ -278,27 +278,24 @@
 <div class="top-ribbon"></div>
 <header class="site-topbar">
   <div class="site-topbar-inner">
-    <a class="site-brand" href="index.html" aria-label="Проектный лифт, на главную">
+    <a class="site-brand" href="proektny-lift.html" aria-label="Проектный лифт, открыть проекты">
       <div class="rsv-mark" aria-label="Россия — страна возможностей">
         <span class="m1"><b>РОССИЯ</b></span><span class="m2"><b>СТРАНА</b></span><span class="m3"><b>ВОЗМОЖНОСТЕЙ</b></span>
       </div>
       <span class="site-product"><strong>Стена обмена</strong><small>экспертиза · ресурсы · проекты</small></span>
     </a>
     <nav class="site-nav" aria-label="Разделы сайта">
-      <a href="index.html" data-site-link="index">Главная</a>
       <a href="proektny-lift.html" data-site-link="proektny-lift">Проектный лифт</a>
       <a href="stena-obmena.html" data-site-link="stena-obmena">Стена обмена</a>
-      <a href="zakazchik.html" data-site-link="zakazchik">Заказчики</a>
     </nav>
     <div class="site-actions">
       <label class="sr-only" for="globalRoleSelect">Роль</label>
       <select class="role-select" id="globalRoleSelect">
         <option value="expert">Я — Эксперт</option>
         <option value="customer">Я — Заказчик</option>
-        <option value="curator">Я — Куратор</option>
       </select>
       <button class="bell" aria-label="Уведомления">⌁</button>
-      <div class="site-avatar">АС</div>
+      <a class="site-avatar" href="proektny-lift.html#profile" aria-label="Открыть мой профиль">ЕМ</a>
     </div>
   </div>
 </header>
@@ -347,7 +344,7 @@
       </div>
     </div>
     <div class="wall" id="wallBoard"></div>
-    <div class="note">Интерактивный демонстрационный прототип. Все люди, проекты, оценки и показатели вымышлены.</div>
+    <div class="note">Интерактивный демонстрационный прототип. Проекты взяты из предоставленных карточек. Запросы, предложения и участие экспертов показаны как демонстрация.</div>
   </section>
 
   <section class="view" id="view-matches" hidden>
@@ -381,14 +378,14 @@
       </div>
       <aside class="card operator-box" id="mentorshipOperatorPanel">
         <h3>Соглашения на проверке</h3>
-        <p>Куратор подтверждает переход из тестового периода в активное соглашение.</p>
+        <p>Участники подтверждают переход из тестового периода в активное соглашение.</p>
         <div id="mentorshipQueue"></div>
       </aside>
     </div>
   </section>
 
   <section class="view" id="view-projects" hidden>
-    <div class="page-title"><div><span class="eyebrow" style="color:var(--deep)">Работа до результата</span><h1>Проекты Стены обмена</h1><p>Спринты, контроль продвижения, фиксация результата и начисление баллов участникам.</p></div></div>
+    <div class="page-title"><div><span class="eyebrow" style="color:var(--deep)">Работа до результата</span><h1>Проекты Стены обмена</h1><p>Те же проекты, что в банке задач. Откройте проект, чтобы перейти к канбану и плану Ганта.</p></div></div>
     <div class="section-head"><div><h2>Активные проекты</h2><p>Открывайте карточку проекта, смотрите спринты и обсуждение команды.</p></div><button class="btn btn-primary btn-small" onclick="openCreate('project')">+ Создать проект</button></div>
     <div class="project-list" id="projectList"></div>
   </section>
@@ -413,22 +410,22 @@
   <section class="view" id="view-profile" hidden>
     <div class="page-title"><div><span class="eyebrow" style="color:var(--deep)">Профиль Эксперта</span><h1>Мой профиль</h1><p>Настройте, что предлагаете сообществу, что запрашиваете и кому видны ваши контакты.</p></div></div>
     <div class="card profile">
-      <div class="expert-avatar">АС</div>
+      <div class="expert-avatar">ЕМ</div>
       <div>
-        <h2>Александр Соколов</h2>
-        <p>Эксперт по развитию территорий · работаю над региональными инвестиционными проектами</p>
-        <div class="expert-tags"><span class="tag">Стратегия</span><span class="tag">ГЧП</span><span class="tag">Инвестиции</span><span class="tag">Региональное развитие</span></div>
+        <h2>Евгений Моисеев</h2>
+        <p>Расскажите о своём профессиональном опыте и предложениях сообществу</p>
+
       </div>
-      <div class="score-box"><small>Статус в сообществе</small><strong>1 840 баллов</strong><span class="rating">★★★★★</span> <small>4,9 · 18 подтверждений</small></div>
+      <div class="score-box"><small>Статус профиля</small><strong>Заполняется</strong></div>
     </div>
     <div class="profile-grid">
       <div class="card profile-card">
         <h3>Что я даю и что мне нужно</h3>
-        <div class="info-row"><small>Предлагаю</small><strong>Экспертиза по инвестиционным проектам, финансовым моделям и ГЧП; контакты региональных институтов развития.</strong></div>
-        <div class="info-row"><small>Запрашиваю</small><strong>Экспертов по промышленной кооперации и цифровым моделям производственных цепочек.</strong></div>
-        <div class="info-row"><small>Статус в проектах РСВ</small><strong>Лидеры России — финалист · Наставник проекта «Территория роста»</strong></div>
+        <div class="info-row"><small>Предлагаю</small><strong>Пока не указано.</strong></div>
+        <div class="info-row"><small>Запрашиваю</small><strong>Пока не указано.</strong></div>
+        <div class="info-row"><small>Статус в проектах РСВ</small><strong>Пока не указан.</strong></div>
         <div class="info-row"><small>Контакты</small><strong>Показывать после подтверждённого релевантного запроса</strong></div>
-        <button class="btn btn-soft btn-small" style="margin-top:12px" onclick="toast('Редактирование профиля открыто в демонстрационном режиме')">Редактировать профиль</button>
+        <button class="btn btn-soft btn-small" style="margin-top:12px" onclick="location.href='proektny-lift.html#expertExperienceAnchor'">Редактировать профиль</button>
       </div>
       <div class="card profile-card">
         <h3>Приватность и рассылки</h3>
@@ -492,54 +489,25 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="assets/site-nav.js"></script>
+<script src="assets/site-nav.js?v=20261205"></script>
+<script src="assets/project-data.js?v=20261205"></script>
 <script>
   const wallData = {
-    asks:[
-      {id:'a1',title:'Нужен эксперт по промышленной кооперации',text:'Ищем человека с опытом построения цепочек поставок для пилота в трёх регионах.',author:'Мария Орлова',initials:'МО',area:'Промышленность',match:94},
-      {id:'a2',title:'Ищу контакт института развития в Поволжье',text:'Нужна консультация по инструментам поддержки производственного проекта.',author:'Илья Крылов',initials:'ИК',area:'Инвестиции',match:87},
-      {id:'a3',title:'Нужна экспертиза по оценке социального эффекта',text:'Помощь с моделью измерения результатов проекта занятости молодёжи.',author:'Светлана Белова',initials:'СБ',area:'Социальные проекты',match:82}
-    ],
-    gives:[
-      {id:'g1',title:'Помогу с финансовой моделью ГЧП',text:'Могу разобрать структуру проекта, риски и модель возврата инвестиций.',author:'Александр Соколов',initials:'АС',area:'ГЧП',match:96},
-      {id:'g2',title:'Дам контакты экспертов по городской мобильности',text:'Есть рабочие контакты в нескольких регионах и профильных проектных офисах.',author:'Елена Лебедева',initials:'ЕЛ',area:'Городская среда',match:90},
-      {id:'g3',title:'Проведу аудит продуктовой гипотезы',text:'До 60 минут на разбор B2G-сервиса и формулировку плана следующего эксперимента.',author:'Денис Юдин',initials:'ДЮ',area:'IT и данные',match:88}
-    ],
-    done:[
-      {id:'d1',title:'Сформирована команда регионального пилота',text:'Через Стену найдено 4 эксперта; первый спринт закрыт в срок.',author:'Проект «Точка роста»',initials:'ТР',area:'Региональное развитие',match:null},
-      {id:'d2',title:'Получена экспертиза по финансовой модели',text:'Эксперт помог скорректировать модель и подготовить материалы к защите.',author:'Проект «Новая индустрия»',initials:'НИ',area:'Промышленность',match:null}
-    ]
+    asks: ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'a'+i,title:'Нужна команда: '+t.title,text:t.summary,author:ProjectLiftData.experts[i].name,initials:ProjectLiftData.experts[i].initials,area:t.tags[0],match:null})),
+    gives: ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'g'+i,title:'Обсудим участие в проекте',text:t.title,author:ProjectLiftData.experts[i+3].name,initials:ProjectLiftData.experts[i+3].initials,area:t.tags[0],match:null})),
+    done: []
   };
 
-  const matches = [
-    {id:'m1',type:'request',status:'new',score:96,title:'Финансовая модель для инфраструктурного проекта',requester:'Команда «Территория 2030»',reason:'Совпали: ГЧП, финансовое моделирование, региональные проекты',privacy:'Показываем компетенции и статус; контакты — после подтверждения.',expert:'Александр Соколов'},
-    {id:'m2',type:'project',status:'verified',score:91,title:'Приглашение в проект по развитию промышленных кластеров',requester:'Проект «Новая индустрия»',reason:'Совпали: инвестиционные проекты, межрегиональная кооперация',privacy:'Профиль подтверждён оператором. Контакты доступны автору проекта.',expert:'Александр Соколов'},
-    {id:'m3',type:'request',status:'new',score:84,title:'Экспертиза по механикам институтов развития',requester:'Анна Власова',reason:'Совпали: региональное развитие, институты поддержки',privacy:'Доступна релевантная часть профиля без телефона и почты.',expert:'Александр Соколов'}
-  ];
+  const matches = ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'m'+i,taskId:t.id,title:t.title,requester:t.customer,status:'new',type:'project'}));
 
-  const projects = [
-    {id:'p1',title:'Территория 2030: инвестиционный навигатор',desc:'Сервис маршрутизации региональных проектов по мерам поддержки.',progress:68,points:320,status:'В работе',sprints:[['Исследование','done'],['Прототип','done'],['Пилот','active'],['Масштабирование','']]},
-    {id:'p2',title:'Новая индустрия: карта кооперации',desc:'Поиск технологических связей между предприятиями трёх регионов.',progress:42,points:180,status:'В работе',sprints:[['Диагностика','done'],['Матчинг','active'],['Пилот',''],['Результат','']]},
-    {id:'p3',title:'Наставники для муниципальных команд',desc:'Экспертное сопровождение команд и обмен проверенными практиками.',progress:91,points:460,status:'Финиш',sprints:[['Отбор','done'],['Матчинг','done'],['Сессии','done'],['Итог','active']]}
-  ];
+  const projects = ProjectLiftData.tasks.map(t=>({...t}));
 
-  const experts = [
-    {name:'Александр Соколов',initials:'АС',role:'Региональное развитие · ГЧП',tags:['Инвестиции','Стратегия','ГЧП'],score:'4,9',points:1840,projects:7,privacy:'Профиль по релевантному запросу'},
-    {name:'Елена Лебедева',initials:'ЕЛ',role:'Городская среда · транспорт',tags:['Мобильность','Города','Данные'],score:'4,9',points:2110,projects:9,privacy:'Полный профиль по фильтрам'},
-    {name:'Денис Юдин',initials:'ДЮ',role:'Цифровые продукты · аналитика',tags:['Product','AI','B2G'],score:'4,8',points:1690,projects:8,privacy:'Профиль по релевантному запросу'},
-    {name:'Мария Орлова',initials:'МО',role:'Промышленная политика',tags:['Кластеры','Кооперация','Экспорт'],score:'4,8',points:1530,projects:6,privacy:'Анонимная подписка'},
-    {name:'Светлана Белова',initials:'СБ',role:'Социальные проекты',tags:['Impact','НКО','Молодёжь'],score:'4,7',points:1380,projects:5,privacy:'Полный профиль по фильтрам'},
-    {name:'Илья Крылов',initials:'ИК',role:'Институты развития',tags:['МСП','Инвестиции','Регион'],score:'4,7',points:1270,projects:5,privacy:'Профиль по релевантному запросу'}
-  ];
+  const experts = window.ProjectLiftData.experts;
 
-  const mentors = [
-    {id:'mt1', initials:'НК', name:'Наталья Крылова', role:'Экс-замминистра, региональное развитие', topics:['Стратегия','Госуправление','Карьерный рост'], format:'1 встреча в 2 недели, онлайн', availability:'2 подопечных свободно'},
-    {id:'mt2', initials:'ДЮ', name:'Денис Юдин', role:'Продуктовый директор, цифровые сервисы', topics:['Product','Данные','B2G'], format:'Разбор кейсов, онлайн', availability:'1 подопечный свободно'},
-    {id:'mt3', initials:'ЕЛ', name:'Елена Лебедева', role:'Эксперт по городской мобильности', topics:['Города','Транспорт','Проекты'], format:'Сопровождение проекта', availability:'Набор закрыт'}
-  ];
+  const mentors = ProjectLiftData.experts.slice(0,3).map((e,i)=>({id:'mt'+i,initials:e.initials,name:e.name,role:'Демонстрационный профиль',topics:['Обсуждение проекта'],format:'По договорённости',availability:'Уточняется'}));
   const menteeRequests = [
-    {id:'mr1', initials:'ИК', name:'Илья Крылов', topic:'Переход от исполнения к управлению командой', text:'Хочу разобрать, как перейти от роли исполнителя к руководителю проектной команды.', format:'Онлайн, раз в 2 недели'},
-    {id:'mr2', initials:'СБ', name:'Светлана Белова', topic:'Защита социального проекта перед инвесторами', text:'Нужен разбор презентации и аргументации эффекта перед финансирующей стороной.', format:'1–2 встречи'}
+    {id:'mr1', initials:'МФ', name:'Михаил Фокин', topic:'Переход от исполнения к управлению командой', text:'Хочу разобрать, как перейти от роли исполнителя к руководителю проектной команды.', format:'Онлайн, раз в 2 недели'},
+    {id:'mr2', initials:'СМ', name:'Светлана Москвина', topic:'Защита социального проекта перед инвесторами', text:'Нужен разбор презентации и аргументации эффекта перед финансирующей стороной.', format:'1–2 встречи'}
   ];
   let mentorMatches = {};
 
@@ -599,24 +567,6 @@
   }
   document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();nav(el.dataset.nav)}));
 
-  function renderStats(){
-    const expert = [
-      ['Новых совпадений','8','+3 за неделю','--sky'],
-      ['Помог за месяц','6','4 подтверждены','--green'],
-      ['Проекты в работе','3','2 спринта на неделе','--violet'],
-      ['Баллы','1 840','▲ 120 за месяц','--coral']
-    ];
-    const operator = [
-      ['На верификации','14','5 новых сегодня','--coral'],
-      ['Совпадений > 85%','27','готовы к проверке','--sky'],
-      ['Активных проектов','38','7 требуют внимания','--violet'],
-      ['Экспертов в базе','1 246','+31 за месяц','--green']
-    ];
-    const data=role==='operator'?operator:expert;
-    document.getElementById('dashboardStats').innerHTML=data.map(x=>`<div class="card stat" style="--accent:var(${x[3]})"><small>${x[0]}</small><strong>${x[1]}</strong><span>${x[2]}</span></div>`).join('');
-    document.getElementById('wallTitle').textContent=role==='operator'?'Поток сообщества':'Моя Стена обмена';
-    document.getElementById('wallSubtitle').textContent=role==='operator'?'Запросы и предложения, которые система сопоставляет и передаёт на верификацию.':'Запросы, предложения и подтверждённые результаты — в одном потоке.';
-  }
 
   function exchangeCard(x,kind){
     return `<article class="exchange-card ${kind}" onclick="openWall('${x.id}','${kind}')">
@@ -632,19 +582,6 @@
       <section class="wall-column"><div class="wall-head"><strong>СДЕЛАНО</strong><span class="wall-count">${wallData.done.length}</span></div><div class="wall-cards">${wallData.done.map(x=>exchangeCard(x,'done')).join('')}</div></section>`;
   }
 
-  function renderMatches(){
-    const q=(document.getElementById('matchSearch')?.value||'').toLowerCase();
-    const t=document.getElementById('matchType')?.value||'';
-    const s=document.getElementById('matchStatus')?.value||'';
-    const list=matches.filter(m=>(!q||(m.title+m.requester+m.reason).toLowerCase().includes(q))&&(!t||m.type===t)&&(!s||m.status===s));
-    document.getElementById('matchList').innerHTML=list.map(m=>`<article class="card match-card">
-      <div><div><span class="tag ${m.type==='project'?'amber':''}">${m.type==='project'?'Приглашение в проект':'Запрос ресурса'}</span> <span class="tag ${m.status==='verified'?'green':'gray'}">${m.status==='verified'?'проверен':'нужна верификация'}</span></div>
-      <h3>${m.title}</h3><p>${m.requester}</p><div class="reason"><strong>Почему совпало:</strong> ${m.reason}</div></div>
-      <div class="match-score">${m.score}%<small>совпадение</small></div>
-      <div class="match-actions"><button class="btn btn-soft btn-small" onclick="openMatch('${m.id}')">Посмотреть матч</button>${role==='operator'&&m.status==='new'?`<button class="btn btn-primary btn-small" onclick="verifyMatch('${m.id}')">Подтвердить</button>`:`<button class="btn btn-outline btn-small" onclick="toast('Ответ отправлен автору запроса')">Откликнуться</button>`}</div>
-      </article>`).join('') || '<div class="card" style="padding:34px;text-align:center;color:var(--muted)">Совпадений по выбранным фильтрам нет.</div>';
-    renderQueue();
-  }
 
   function renderQueue(){
     const q=matches.filter(m=>m.status==='new');
@@ -656,32 +593,8 @@
     const m=matches.find(x=>x.id===id); if(!m)return; m.status='verified'; renderMatches(); toast('Матч подтверждён. Релевантная часть профиля готова к отправке.');
   }
 
-  function renderProjects(){
-    document.getElementById('projectList').innerHTML=projects.map(p=>`<article class="card project-card">
-      <div class="project-top"><div><span class="tag ${p.progress>85?'green':''}">${p.status}</span><h3>${p.title}</h3><p>${p.desc}</p></div><span class="points">+${p.points} баллов</span></div>
-      <div class="progress"><span style="width:${p.progress}%"></span></div><small style="color:var(--muted)">Прогресс проекта: ${p.progress}%</small>
-      <div class="sprints">${p.sprints.map((s,i)=>`<div class="sprint ${s[1]}"><strong>Спринт ${i+1}</strong>${s[0]}</div>`).join('')}</div>
-      <div class="project-footer"><span class="mini-person"><span class="mini-avatar">4</span><span>4 участника</span></span><button class="btn btn-soft btn-small" onclick="openProject('${p.id}')">Открыть проект</button></div>
-    </article>`).join('');
-  }
 
-  function renderExperts(){
-    const q=(document.getElementById('expertSearch')?.value||'').toLowerCase();
-    const list=experts.filter(e=>!q||(e.name+e.role+e.tags.join(' ')).toLowerCase().includes(q));
-    document.getElementById('expertGrid').innerHTML=list.map(e=>`<article class="card expert-card">
-      <div class="expert-head"><div class="expert-avatar">${e.initials}</div><div><h3>${e.name}</h3><p>${e.role}</p><div class="rating">★★★★★ <span style="color:var(--muted);letter-spacing:0">${e.score}</span></div></div></div>
-      <div class="expert-tags">${e.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      <div class="expert-stats"><div><strong>${e.points}</strong>баллов</div><div><strong>${e.projects}</strong>проектов</div><div><strong>${e.score}</strong>рейтинг</div></div>
-      <div class="privacy">◉ ${e.privacy}</div>
-      <button class="btn btn-soft btn-small" style="margin-top:11px" onclick="toast('Запрос доступа к релевантной части профиля отправлен')">Запросить контакт</button>
-    </article>`).join('');
-  }
 
-  function renderRating(){
-    const sorted=[...experts].sort((a,b)=>b.points-a.points);
-    document.getElementById('rankTable').innerHTML=`<div class="rank-row"><div>Место</div><div>Эксперт</div><div>Баллы</div><div>Проекты</div><div>Рейтинг</div></div>`+
-      sorted.map((e,i)=>`<div class="rank-row"><div class="rank-pos">${i+1}</div><div class="rank-person"><div class="mini-avatar">${e.initials}</div><div><strong>${e.name}</strong><br><small style="color:var(--muted)">${e.role}</small></div></div><div class="rank-points">${e.points}</div><div>${e.projects}</div><div class="rating">★ ${e.score}</div></div>`).join('');
-  }
 
   function openCreate(kind){ setCreateKind(kind); document.getElementById('createModal').classList.add('open'); }
   function closeCreate(){ document.getElementById('createModal').classList.remove('open'); }
@@ -696,8 +609,8 @@
     const title=document.getElementById('createSubject').value.trim(), text=document.getElementById('createText').value.trim();
     if(!title||!text){toast('Заполните название и описание');return}
     const area=document.getElementById('createArea').value;
-    if(createKind==='ask') wallData.asks.unshift({id:'a'+Date.now(),title,text,author:'Александр Соколов',initials:'АС',area,match:93});
-    else if(createKind==='give') wallData.gives.unshift({id:'g'+Date.now(),title,text,author:'Александр Соколов',initials:'АС',area,match:91});
+    if(createKind==='ask') wallData.asks.unshift({id:'a'+Date.now(),title,text,author:'Евгений Моисеев',initials:'ЕМ',area,match:93});
+    else if(createKind==='give') wallData.gives.unshift({id:'g'+Date.now(),title,text,author:'Евгений Моисеев',initials:'ЕМ',area,match:91});
     else {projects.unshift({id:'p'+Date.now(),title,desc:text,progress:5,points:0,status:'Новый',sprints:[['Формирование команды','active'],['Планирование',''],['Пилот',''],['Результат','']]});renderProjects()}
     renderWall(); closeCreate(); nav(createKind==='project'?'projects':'wall'); toast('Запись опубликована');
     document.getElementById('createSubject').value='';document.getElementById('createText').value='';document.getElementById('createGap').value='';
@@ -728,25 +641,14 @@
     document.getElementById('drawerBg').classList.add('open');
   }
 
-  function openProject(id){
-    const p=projects.find(x=>x.id===id); if(!p)return;
-    document.getElementById('drawerTag').textContent='Проект'; document.getElementById('drawerTitle').textContent=p.title;
-    document.getElementById('drawerBody').innerHTML=`<p style="color:var(--muted)">${p.desc}</p>
-      <div class="detail-block"><small>Прогресс</small><strong>${p.progress}% · ${p.status}</strong></div>
-      <div class="detail-block"><small>Баллы участникам</small><strong>${p.points} баллов после подтверждения результата</strong></div>
-      <h3 style="margin-top:22px">Спринты</h3><div class="sprints">${p.sprints.map((s,i)=>`<div class="sprint ${s[1]}"><strong>Спринт ${i+1}</strong>${s[0]}</div>`).join('')}</div>
-      <h3 style="margin-top:22px">Командный чат</h3>${chatHtml()}<div class="composer"><input id="drawerMsg" placeholder="Сообщение команде…"><button onclick="sendDrawer()">→</button></div>
-      <button class="btn btn-primary btn-small" style="margin-top:14px" onclick="toast('Результат спринта отправлен на подтверждение')">Зафиксировать результат спринта</button>`;
-    document.getElementById('drawerBg').classList.add('open');
-  }
 
   function chatHtml(){return `<div class="chat-thread" id="drawerThread">
-    <div class="msg"><div class="mini-avatar">МО</div><div class="msg-body"><small>Мария · 10:12</small><div class="msg-text">Добавила контекст и материалы. Нужен взгляд на риски внедрения.</div></div></div>
-    <div class="msg me"><div class="mini-avatar">АС</div><div class="msg-body"><small>Вы · 10:26</small><div class="msg-text">Посмотрю сегодня. Сначала уточню два параметра модели.</div></div></div>
+    <div class="msg"><div class="mini-avatar">АК</div><div class="msg-body"><small>Мария · 10:12</small><div class="msg-text">Добавила контекст и материалы. Нужен взгляд на риски внедрения.</div></div></div>
+    <div class="msg me"><div class="mini-avatar">ЕМ</div><div class="msg-body"><small>Вы · 10:26</small><div class="msg-text">Посмотрю сегодня. Сначала уточню два параметра модели.</div></div></div>
   </div>`}
   function sendDrawer(){
     const input=document.getElementById('drawerMsg'), thread=document.getElementById('drawerThread'); if(!input||!thread||!input.value.trim())return;
-    thread.insertAdjacentHTML('beforeend',`<div class="msg me"><div class="mini-avatar">АС</div><div class="msg-body"><small>Вы · сейчас</small><div class="msg-text">${escapeHtml(input.value.trim())}</div></div></div>`);
+    thread.insertAdjacentHTML('beforeend',`<div class="msg me"><div class="mini-avatar">ЕМ</div><div class="msg-body"><small>Вы · сейчас</small><div class="msg-text">${escapeHtml(input.value.trim())}</div></div></div>`);
     input.value='';thread.scrollTop=thread.scrollHeight;
   }
   function closeDrawer(){document.getElementById('drawerBg').classList.remove('open')}
@@ -760,7 +662,7 @@
       'Мне нужен эксперт':'Опишите, кого ищете: область экспертизы, регион и что должно получиться. Я оформлю запрос и покажу совпадения.',
       'Могу помочь':'Отлично. Напишите, какую экспертизу, ресурс или контакты вы готовы предложить — это появится в разделе «Даю».',
       'Приглашаю в проект':'Укажите цель проекта, что уже сделано и кого или чего сейчас не хватает. После публикации система предложит релевантных Экспертов.',
-      'Покажи мои матчи':'У вас 8 новых совпадений. Самое сильное — 96%: запрос на финансовую модель инфраструктурного проекта.'
+      'Покажи мои матчи':'Откройте вкладку «Матчи»: там задачи из карточек проекта, по которым можно обсудить участие.'
     };
     setTimeout(()=>addBot(replies[text]||'Готово.',false),250)
   }
@@ -775,13 +677,11 @@
   function toast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
   function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
 
-  function applySharedRole(sharedRole, announce){
-    role = sharedRole === 'curator' ? 'operator' : 'expert';
-    renderStats();renderMatches();renderMentorship();
-    if (announce) toast(role==='operator' ? 'Режим Куратора: доступна очередь верификации' : 'Показаны ваши запросы, матчи и наставничество');
-  }
   document.addEventListener('rsv:role-change', e => applySharedRole(e.detail.role, e.detail.announce));
 
+</script>
+<script src="assets/wall-catalog.js?v=20261205"></script>
+<script>
   renderStats();renderWall();renderMatches();renderProjects();renderExperts();renderRating();renderMentorship();
   RSVNav.initTopbar('stena-obmena');
   applySharedRole(RSVNav.getRole(), false);

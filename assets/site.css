@@ -23,6 +23,30 @@
   --max: 1440px;
 }
 
+/* Каталог и рабочие пространства используют один набор проектов. */
+.project-catalog { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px; }
+.project-catalog .card { padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px; }
+.project-catalog h3 { margin:0;font-size:18px;line-height:1.35; }
+.project-catalog p { margin:0;color:var(--muted);font-size:14px; }
+.project-catalog .btn { margin-top:auto; }
+.project-selector { display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:28px 0 16px;scroll-margin-top:150px; }
+.project-selector label {font-weight:700;}
+.project-selector select {width:100%;min-height:48px;}
+#view-projects .project-header {display:block;padding:24px;}
+.project-header h2 {margin:16px 0 12px;}
+.workspace-person {display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;text-align:left;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;}
+.source-note,.profile-pending {font-size:14px!important;line-height:1.5!important;color:var(--muted);margin:14px 0;}
+.stage-status {width:100%;min-height:38px;margin-top:12px;font-size:13px;}
+.source-variant {margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:12px;}
+.source-variant summary {cursor:pointer;font-size:17px;font-weight:700;}
+.expert-public-dialog {width:min(580px,calc(100vw - 32px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:28px;color:var(--ink);font-family:inherit;box-shadow:var(--shadow);}
+.expert-public-dialog::backdrop {background:rgba(20,30,60,.45);}
+.expert-public-dialog h2 {margin:18px 0;}
+.expert-public-dialog h3 {margin-top:24px;}
+.site-avatar {text-decoration:none;}
+@media(max-width:1100px){.project-catalog{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:680px){.project-catalog{grid-template-columns:1fr;}.project-selector{grid-template-columns:1fr;}.project-selector select{font-size:16px;}.site-topbar-inner{gap:10px!important;}.site-product small{display:none;}}
+
 .sr-only {
   position: absolute;
   width: 1px;

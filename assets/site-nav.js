@@ -1,7 +1,7 @@
 /* Общая роль и подсветка активного пункта меню для всех страниц сайта. */
 (function () {
   var ROLE_KEY = 'rsvRole';
-  var ROLE_LABELS = { expert: 'Эксперт', customer: 'Заказчик', curator: 'Куратор' };
+  var ROLE_LABELS = { expert: 'Эксперт', customer: 'Заказчик' };
   var VALID_ROLES = Object.keys(ROLE_LABELS);
 
   function getRole() {
