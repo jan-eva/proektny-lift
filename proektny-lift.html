@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4762B6">
   <title>Проектный лифт — интерактивный прототип</title>
-  <link rel="stylesheet" href="assets/site.css?v=20261205">
+  <link rel="stylesheet" href="assets/site.css?v=20261205-tula">
   <style>
     :root {
       --sky: #99C5E9;
@@ -1024,8 +1024,8 @@
       <div class="page-title"><div><span class="eyebrow" id="tasksEyebrow" style="color:var(--blue)">банк задач</span><h1 id="tasksTitle">Задачи, готовые к работе</h1><p id="tasksSubtitle">Каждая карточка содержит источник, ожидаемый результат, ресурсы, KPI и четыре проверки зрелости.</p></div></div>
       <div class="card filters" aria-label="Фильтры банка задач">
         <div class="search-wrap"><label class="sr-only" for="taskSearch">Поиск</label><input class="field" id="taskSearch" type="search" placeholder="Поиск по задаче, компетенции или документу"></div>
-        <select class="field" id="sectorFilter" aria-label="Отрасль"><option value="all">Все отрасли</option><option value="culture">Культура</option><option value="social">Семейная политика</option><option value="health">Здравоохранение</option><option value="digital">Цифровое управление</option><option value="governance">Государственное управление</option><option value="education">Образование</option></select>
-        <select class="field" id="regionFilter" aria-label="Регион"><option value="all">Все уровни</option><option value="yaro">Ярославская область</option><option value="regional">Региональный уровень</option><option value="federal">Федеральный уровень</option></select>
+        <select class="field" id="sectorFilter" aria-label="Отрасль"><option value="all">Все отрасли</option><option value="culture">Культура</option><option value="finance">Финансы и бюджетная политика</option><option value="economy">Экономическое развитие</option><option value="social">Семейная политика</option><option value="health">Здравоохранение</option><option value="digital">Цифровое управление</option><option value="governance">Государственное управление</option><option value="education">Образование</option></select>
+        <select class="field" id="regionFilter" aria-label="Регион"><option value="all">Все уровни</option><option value="yaro">Ярославская область</option><option value="tula">Тульская область</option><option value="regional">Региональный уровень</option><option value="federal">Федеральный уровень</option></select>
         <select class="field" id="statusFilter" aria-label="Статус"><option value="all">Все статусы</option><option value="planned">Открыта</option><option value="working">В работе · демонстрация</option><option value="team">Нужна команда</option></select>
         <button class="btn btn-soft btn-small" id="resetFilters">Сбросить</button>
       </div>
@@ -1131,7 +1131,7 @@
     </section>
 
 
-    <div class="prototype-note">Прототип «Проектный лифт». Содержание задач взято из предоставленных карточек; указанные ведомства — предполагаемые заказчики. Статусы работы и составы команд показаны для демонстрации.</div>
+    <div class="prototype-note">Прототип «Проектный лифт». Содержание задач взято из предоставленных материалов; указанные ведомства — предполагаемые заказчики. Статусы работы и составы команд показаны для демонстрации.</div>
   </main>
 
   <div class="drawer-backdrop" id="taskDrawer" aria-hidden="true">
@@ -1336,7 +1336,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/site-nav.js?v=20261205"></script>
-<script src="assets/project-data.js?v=20261205-projects3"></script>
+<script src="assets/project-data.js?v=20261205-tula"></script>
   <script>
     const tasks = window.ProjectLiftData.tasks;
 
@@ -1567,7 +1567,7 @@
 
   </script>
   <script>document.getElementById("projectSelect").innerHTML=tasks.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("");</script>
-  <script src="assets/lift-workspace.js?v=20261205-projects3"></script>
+  <script src="assets/lift-workspace.js?v=20261205-tula"></script>
   <script>
     document.addEventListener('click', e => {
       const nav = e.target.closest('[data-view]');

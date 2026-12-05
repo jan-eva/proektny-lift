@@ -14,7 +14,7 @@ function taskCardHTML(task, compact=false) {
     <div class="tag-row"><span class="tag">${esc(task.tags[0])}</span><span class="tag gray">${esc(task.regionLabel)}</span></div>
     <h3>${esc(task.title)}</h3><p>${esc(task.summary)}</p>
     <div class="task-meta"><div><span class="meta-label">Плановый срок</span><span class="meta-value">${esc(task.term)}</span></div><div><span class="meta-label">Предполагаемый заказчик</span><span class="meta-value">${esc(task.customer)}</span></div></div>
-    <div class="task-reason">${task.variants.length ? 'Региональный и федеральный варианты в одной карточке' : 'Содержание из карточки проекта'}</div>
+    <div class="task-reason">${task.variants.length ? 'Региональный и федеральный варианты в одной карточке' : (task.contentOrigin || 'Содержание из карточки проекта')}</div>
   </article>`;
 }
 
@@ -28,24 +28,24 @@ function renderExperts() {
 function candidateCardHTML(expert) { return expertCardHTML(expert); }
 function renderRolePrimary(role) {
   const host = document.getElementById('recommendedTasks');
-  host.innerHTML = role === 'customer' ? experts.map(expertCardHTML).join('') : tasks.slice(0,3).map(t=>taskCardHTML(t,true)).join('');
+  host.innerHTML = role === 'customer' ? experts.map(expertCardHTML).join('') : tasks.slice(0,4).map(t=>taskCardHTML(t,true)).join('');
 }
 function renderRoleSecondary(role) {
   document.getElementById('leaderGrid').innerHTML = role === 'customer' ? renderCustomerProjects() : experts.map(expertCardHTML).join('');
 }
 
 function projectCardHTML(t) {
-  return `<article class="card project-summary-card"><div class="tag-row"><span class="tag green">В работе</span><span class="tag gray">Демонстрация</span></div><h3>${esc(t.title)}</h3><p>${esc(t.customer)}</p><p>${esc(t.term)}</p><button class="btn btn-blue btn-small" data-open-project="${t.id}">Открыть проект</button><button class="link-btn" data-open-task="${t.id}">Карточка задачи</button></article>`;
+  return `<article class="card project-summary-card"><div class="tag-row"><span class="tag green">В работе</span><span class="tag gray">Демонстрация</span><span class="tag">${esc(t.regionLabel)}</span></div><h3>${esc(t.title)}</h3><p>${esc(t.customer)}</p><p>${esc(t.term)}</p><button class="btn btn-blue btn-small" data-open-project="${t.id}">Открыть проект</button><button class="link-btn" data-open-task="${t.id}">Карточка задачи</button></article>`;
 }
 function projectsForExpert(expertId) {
   const expert=experts.find(e=>e.id===expertId);
   const ids=new Set(expert?.projectIds||[]);
   return tasks.filter(t=>ids.has(t.id)).slice(0,3);
 }
-function renderCustomerProjects() { return tasks.slice(0,3).map(projectCardHTML).join(''); }
+function renderCustomerProjects() { return tasks.slice(0,4).map(projectCardHTML).join(''); }
 function expertSidebarHTML() {
   const t=tasks[0];
-  return `<div class="tag-row"><span class="tag green">В работе</span><span class="tag gray">Демонстрация</span></div><h3>${esc(t.title)}</h3><p>${esc(t.customer)}</p><div class="next-step"><small>Плановый результат</small><strong>Три продуктовые линейки и модель масштабирования</strong></div><button class="btn btn-blue" data-open-project="${t.id}" style="margin-top:16px">Открыть проект</button><p class="source-note">${esc(t.term)} с даты утверждения паспорта.</p>`;
+  return `<div class="tag-row"><span class="tag green">В работе</span><span class="tag gray">Демонстрация</span><span class="tag">${esc(t.regionLabel)}</span></div><h3>${esc(t.title)}</h3><p>${esc(t.customer)}</p><div class="next-step"><small>Плановый результат</small><strong>Три продуктовые линейки и модель масштабирования</strong></div><button class="btn btn-blue" data-open-project="${t.id}" style="margin-top:16px">Открыть проект</button><p class="source-note">${esc(t.term)} с даты утверждения паспорта.</p>`;
 }
 function customerSidebarHTML() {
   return expertSidebarHTML() + '<button class="btn btn-soft" data-go="experts" style="margin-top:12px">Подобрать экспертов</button>';
@@ -70,7 +70,7 @@ function openTask(id) {
   currentTask=task;
   document.getElementById('drawerTitle').textContent=task.title;
   document.getElementById('drawerSummary').textContent=task.summary;
-  document.getElementById('drawerMeta').innerHTML=[['Уровень',task.regionLabel],['Плановый срок',task.term],['Источник',task.sourceFiles.join('; ')],['Статус',task.sourceStatus]].map(([k,v])=>`<div class="detail-box"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
+  document.getElementById('drawerMeta').innerHTML=[['Уровень',task.regionLabel],['Плановый срок',task.term],['Источник',task.sourceFiles.length?task.sourceFiles.join('; '):task.source],['Статус',task.sourceStatus]].map(([k,v])=>`<div class="detail-box"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
   const questionsHTML=qs=>qs.map(([q,a],i)=>`<article class="question"><b>${i+1}. ${esc(q)}</b><p>${esc(a)}</p></article>`).join('');
   document.getElementById('drawerQuestions').innerHTML=questionsHTML(task.questions)+task.variants.map(v=>`<details class="source-variant"><summary>${esc(v.label)}</summary>${questionsHTML(v.questions)}</details>`).join('')+`<button class="btn btn-blue" data-open-project="${task.id}">Перейти в рабочее пространство</button>`;
   const link=document.getElementById('drawerCustomer');link.textContent=task.customer;link.removeAttribute('href');
@@ -140,13 +140,13 @@ function openExpertProfile(id) {
 
 delete roleViews.curator;
 for(const [role,cfg] of Object.entries(roleViews)) {
-  cfg.stats=[['Проектов в банке',String(tasks.length),'по предоставленным карточкам','var(--sky)',''],['В рабочем пространстве',String(role==='expert'?projectsForExpert('expert-1').length:tasks.length),'демонстрация хода работы','var(--blue)',''],['Экспертов',String(experts.length),'единый каталог','var(--violet)',''],['Карточек-источников','12','повторы объединены','var(--coral)','']];
-  cfg.secondaryText=role==='expert'?'Профессиональный опыт и проекты заполняют сами участники.':'Демонстрация работы с задачами из предоставленных карточек.';
+  cfg.stats=[['Проектов в банке',String(tasks.length),'по предоставленным карточкам','var(--sky)',''],['В рабочем пространстве',String(role==='expert'?projectsForExpert('expert-1').length:tasks.length),'демонстрация хода работы','var(--blue)',''],['Экспертов',String(experts.length),'единый каталог','var(--violet)',''],['Материалов-источников',String(tasks.reduce((n,t)=>n+(t.sourceFiles.length||1),0)),'повторы объединены','var(--coral)','']];
+  cfg.secondaryText=role==='expert'?'Профессиональный опыт и проекты заполняют сами участники.':'Демонстрация работы с задачами из предоставленных материалов.';
   if(role==='customer')cfg.primaryText='Выберите эксперта и откройте его публичный профиль.';
 }
 roleViews.expert.heroText='Выберите государственную задачу, покажите компетенции в работе и сформируйте проектный опыт. Практический трек может стать частью оценки кадрового резерва.';
 roleViews.expert.nav.projects='Мои проекты';
-roleViews.expert.primaryText='Проекты из предоставленных карточек. Ярославская область — первая в подборке.';
+roleViews.expert.primaryText='Проекты из предоставленных материалов. Сначала Ярославская область, затем Тульская область.';
 roleViews.expert.secondaryTitle='Эксперты сообщества';
 
 document.addEventListener('click',e=>{

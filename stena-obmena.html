@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4762B6">
   <title>Стена обмена — интерактивный прототип</title>
-  <link rel="stylesheet" href="assets/site.css?v=20261205">
+  <link rel="stylesheet" href="assets/site.css?v=20261205-tula">
   <style>
     :root{
       --sky:#99C5E9; --blue:#4762B6; --violet:#605AA6; --coral:#DC5A5C;
@@ -344,7 +344,7 @@
       </div>
     </div>
     <div class="wall" id="wallBoard"></div>
-    <div class="note">Интерактивный демонстрационный прототип. Проекты взяты из предоставленных карточек. Запросы, предложения и участие экспертов показаны как демонстрация.</div>
+    <div class="note">Интерактивный демонстрационный прототип. Проекты взяты из предоставленных материалов. Запросы, предложения и участие экспертов показаны как демонстрация.</div>
   </section>
 
   <section class="view" id="view-matches" hidden>
@@ -490,16 +490,16 @@
 <div class="toast" id="toast"></div>
 
 <script src="assets/site-nav.js?v=20261205"></script>
-<script src="assets/project-data.js?v=20261205-projects3"></script>
+<script src="assets/project-data.js?v=20261205-tula"></script>
 <script>
-  const wallRequests = ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'a'+i,taskId:t.id,title:'Нужна команда: '+t.title,text:t.summary,author:ProjectLiftData.experts[i].name,initials:ProjectLiftData.experts[i].initials,area:t.tags[0],match:null}));
+  const wallRequests = ProjectLiftData.tasks.filter(t=>['PL-YAR-001','PL-DEM-002','PL-DON-003'].includes(t.id)).map((t,i)=>({id:'a'+i,taskId:t.id,title:'Нужна команда: '+t.title,text:t.summary,author:ProjectLiftData.experts[i].name,initials:ProjectLiftData.experts[i].initials,area:t.tags[0],match:null}));
   const wallData = {
     asks: wallRequests.filter(c=>c.taskId!=='PL-DON-003'),
-    gives: ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'g'+i,title:'Обсудим участие в проекте',text:t.title,author:ProjectLiftData.experts[i+3].name,initials:ProjectLiftData.experts[i+3].initials,area:t.tags[0],match:null})),
+    gives: ProjectLiftData.tasks.filter(t=>['PL-YAR-001','PL-DEM-002','PL-DON-003'].includes(t.id)).map((t,i)=>({id:'g'+i,title:'Обсудим участие в проекте',text:t.title,author:ProjectLiftData.experts[i+3].name,initials:ProjectLiftData.experts[i+3].initials,area:t.tags[0],match:null})),
     done: wallRequests.filter(c=>c.taskId==='PL-DON-003').map(c=>({...c,title:ProjectLiftData.tasks.find(t=>t.id===c.taskId).title}))
   };
 
-  const matches = ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'m'+i,taskId:t.id,title:t.title,requester:t.customer,status:'new',type:'project'}));
+  const matches = ProjectLiftData.tasks.filter(t=>['PL-YAR-001','PL-DEM-002','PL-DON-003'].includes(t.id)).map((t,i)=>({id:'m'+i,taskId:t.id,title:t.title,requester:t.customer,status:'new',type:'project'}));
 
   const projects = ProjectLiftData.tasks.map(t=>({...t}));
 
