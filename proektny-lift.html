@@ -1336,7 +1336,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/site-nav.js?v=20261205"></script>
-<script src="assets/project-data.js?v=20261205-experts8"></script>
+<script src="assets/project-data.js?v=20261205-projects3"></script>
   <script>
     const tasks = window.ProjectLiftData.tasks;
 
@@ -1488,6 +1488,7 @@
       document.querySelector('.nav-btn[data-view="experts"]').textContent = cfg.nav.experts;
       updateRolePageCopy(role);
       renderTaskGrid();
+      renderProjectWorkspace();
       if (currentTask) configureTaskDrawerAction();
       if (announce) toast(`Роль переключена: ${cfg.label}`);
     }
@@ -1566,7 +1567,7 @@
 
   </script>
   <script>document.getElementById("projectSelect").innerHTML=tasks.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("");</script>
-  <script src="assets/lift-workspace.js?v=20261205"></script>
+  <script src="assets/lift-workspace.js?v=20261205-projects3"></script>
   <script>
     document.addEventListener('click', e => {
       const nav = e.target.closest('[data-view]');

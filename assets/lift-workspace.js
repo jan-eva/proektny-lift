@@ -37,6 +37,11 @@ function renderRoleSecondary(role) {
 function projectCardHTML(t) {
   return `<article class="card project-summary-card"><div class="tag-row"><span class="tag green">В работе</span><span class="tag gray">Демонстрация</span></div><h3>${esc(t.title)}</h3><p>${esc(t.customer)}</p><p>${esc(t.term)}</p><button class="btn btn-blue btn-small" data-open-project="${t.id}">Открыть проект</button><button class="link-btn" data-open-task="${t.id}">Карточка задачи</button></article>`;
 }
+function projectsForExpert(expertId) {
+  const expert=experts.find(e=>e.id===expertId);
+  const ids=new Set(expert?.projectIds||[]);
+  return tasks.filter(t=>ids.has(t.id)).slice(0,3);
+}
 function renderCustomerProjects() { return tasks.slice(0,3).map(projectCardHTML).join(''); }
 function expertSidebarHTML() {
   const t=tasks[0];
@@ -82,8 +87,14 @@ function projectStages(t) {
 }
 function renderProjectWorkspace(id=activeProjectId) {
   const t=tasks.find(t=>t.id===id)||tasks[0];activeProjectId=t.id;
-  const select=document.getElementById('projectSelect');if(select)select.value=t.id;
-  document.getElementById('projectCards').innerHTML=tasks.map(projectCardHTML).join('');
+  const myProjects=currentRole==='customer'?tasks:projectsForExpert('expert-1');
+  const select=document.getElementById('projectSelect');
+  if(select){
+    select.innerHTML=myProjects.map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join('');
+    if(!myProjects.some(p=>p.id===t.id))select.insertAdjacentHTML('beforeend',`<optgroup label="Просмотр другого проекта"><option value="${t.id}">${esc(t.title)}</option></optgroup>`);
+    select.value=t.id;
+  }
+  document.getElementById('projectCards').innerHTML=myProjects.map(projectCardHTML).join('');
   document.querySelector('#view-projects .project-header').innerHTML=`<div class="tag-row"><span class="tag green">В работе</span><span class="tag gray">${demoLabel}</span></div><h2>${esc(t.title)}</h2><p>Предполагаемый заказчик: ${esc(t.customer)}</p><p>Плановый срок: ${esc(t.term)}</p><button class="link-btn" data-open-task="${t.id}">Полная карточка задачи</button>`;
   const columns=[['plan','Запланировано'],['doing','В работе'],['review','На проверке'],['done','Готово']];
   const state=workState[t.id]||{};
@@ -95,7 +106,7 @@ function renderProjectWorkspace(id=activeProjectId) {
   gantt.style.gridTemplateColumns=`260px repeat(${month},minmax(50px,1fr))`;
   gantt.setAttribute('aria-label',`План проекта по месяцам: ${t.title}`);
   gantt.innerHTML='<div class="g-head">Этап / месяц от старта</div>'+Array.from({length:month},(_,i)=>`<div class="g-head">${i+1}</div>`).join('')+t.phases.map((phase,i)=>`<div class="g-name">${esc(phase)}</div><div class="g-cell" style="grid-column:2 / ${month+2}"><span class="g-bar ${['blue','violet','coral','green'][i]}" style="left:${schedule[i][0]/month*100}%;width:${(schedule[i][1]-schedule[i][0])/month*100}%" title="${esc(phase)}: месяцы ${schedule[i][0]}–${schedule[i][1]}">Этап ${i+1}</span></div>`).join('');
-  document.querySelector('#view-projects .side-panel').innerHTML=`<section class="card side-card"><h3>Команда проекта</h3>${experts.map(e=>`<button class="workspace-person" data-expert-id="${e.id}"><span class="tiny-avatar">${e.initials}</span>${esc(e.name)}</button>`).join('')}<p class="source-note">Демонстрационный состав; участие не подтверждено.</p></section><section class="card side-card"><h3>Ожидаемый результат</h3><p>${esc(t.questions[2][1])}</p></section><section class="card side-card"><h3>Планирование</h3><p>Сроки из исходной карточки. Распределение этапов и статусы показаны для демонстрации рабочего пространства.</p></section>`;
+  document.querySelector('#view-projects .side-panel').innerHTML=`<section class="card side-card"><h3>Команда проекта</h3>${experts.filter(e=>(e.projectIds||[]).includes(t.id)).map(e=>`<button class="workspace-person" data-expert-id="${e.id}"><span class="tiny-avatar">${e.initials}</span>${esc(e.name)}</button>`).join('')}<p class="source-note">Демонстрационный состав; участие не подтверждено.</p></section><section class="card side-card"><h3>Ожидаемый результат</h3><p>${esc(t.questions[2][1])}</p></section><section class="card side-card"><h3>Планирование</h3><p>Сроки из исходной карточки. Распределение этапов и статусы показаны для демонстрации рабочего пространства.</p></section>`;
   bindWorkspaceDrag();
 }
 function updateWorkStage(index,column) {
@@ -114,6 +125,7 @@ function bindWorkspaceDrag() {
   });
 }
 function openProject(id) {
+  document.getElementById('expertPublicDialog')?.close();
   closeTask();renderProjectWorkspace(id);showView('projects');
   history.replaceState(null,'',`#project/${activeProjectId}`);
   document.getElementById('projectWorkspaceStart').scrollIntoView({block:'start',behavior:'smooth'});
@@ -122,13 +134,13 @@ function openExpertProfile(id) {
   const e=experts.find(e=>e.id===id);if(!e)return;
   let dialog=document.getElementById('expertPublicDialog');
   if(!dialog){dialog=document.createElement('dialog');dialog.id='expertPublicDialog';dialog.className='expert-public-dialog';document.body.appendChild(dialog);dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close();});}
-  dialog.innerHTML=`<button class="btn btn-soft" style="float:right" onclick="this.closest('dialog').close()">Закрыть</button><div class="person-avatar">${e.initials}</div><h2>${esc(e.name)}</h2><p>Публичный профиль эксперта</p><h3>Практический опыт и проекты</h3><p>Пока не заполнены.</p><h3>Профессиональные компетенции</h3><p>Пока не указаны.</p><p class="source-note">Результаты аудита и индивидуальный план развития относятся к личной части профиля.</p>`;
+  dialog.innerHTML=`<button class="btn btn-soft" style="float:right" onclick="this.closest('dialog').close()">Закрыть</button><div class="person-avatar">${e.initials}</div><h2>${esc(e.name)}</h2><p>Публичный профиль эксперта</p><h3>Практический опыт и проекты</h3><p>Пока не заполнены.</p><h3>Проекты в работе</h3><p class="source-note">Демонстрационный сценарий · не более трёх проектов</p>${projectsForExpert(e.id).map(p=>`<div class="portfolio-row"><span>${esc(p.title)}</span><button class="btn btn-soft btn-small" data-open-project="${p.id}">Открыть</button></div>`).join('')}<h3>Профессиональные компетенции</h3><p>Пока не указаны.</p><p class="source-note">Результаты аудита и индивидуальный план развития относятся к личной части профиля.</p>`;
   dialog.showModal();
 }
 
 delete roleViews.curator;
 for(const [role,cfg] of Object.entries(roleViews)) {
-  cfg.stats=[['Проектов в банке',String(tasks.length),'по предоставленным карточкам','var(--sky)',''],['В рабочем пространстве',String(tasks.length),'демонстрация хода работы','var(--blue)',''],['Экспертов',String(experts.length),'единый каталог','var(--violet)',''],['Карточек-источников','12','повторы объединены','var(--coral)','']];
+  cfg.stats=[['Проектов в банке',String(tasks.length),'по предоставленным карточкам','var(--sky)',''],['В рабочем пространстве',String(role==='expert'?projectsForExpert('expert-1').length:tasks.length),'демонстрация хода работы','var(--blue)',''],['Экспертов',String(experts.length),'единый каталог','var(--violet)',''],['Карточек-источников','12','повторы объединены','var(--coral)','']];
   cfg.secondaryText=role==='expert'?'Профессиональный опыт и проекты заполняют сами участники.':'Демонстрация работы с задачами из предоставленных карточек.';
   if(role==='customer')cfg.primaryText='Выберите эксперта и откройте его публичный профиль.';
 }

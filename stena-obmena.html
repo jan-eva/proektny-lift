@@ -490,12 +490,13 @@
 <div class="toast" id="toast"></div>
 
 <script src="assets/site-nav.js?v=20261205"></script>
-<script src="assets/project-data.js?v=20261205-experts8"></script>
+<script src="assets/project-data.js?v=20261205-projects3"></script>
 <script>
+  const wallRequests = ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'a'+i,taskId:t.id,title:'Нужна команда: '+t.title,text:t.summary,author:ProjectLiftData.experts[i].name,initials:ProjectLiftData.experts[i].initials,area:t.tags[0],match:null}));
   const wallData = {
-    asks: ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'a'+i,title:'Нужна команда: '+t.title,text:t.summary,author:ProjectLiftData.experts[i].name,initials:ProjectLiftData.experts[i].initials,area:t.tags[0],match:null})),
+    asks: wallRequests.filter(c=>c.taskId!=='PL-DON-003'),
     gives: ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'g'+i,title:'Обсудим участие в проекте',text:t.title,author:ProjectLiftData.experts[i+3].name,initials:ProjectLiftData.experts[i+3].initials,area:t.tags[0],match:null})),
-    done: []
+    done: wallRequests.filter(c=>c.taskId==='PL-DON-003').map(c=>({...c,title:ProjectLiftData.tasks.find(t=>t.id===c.taskId).title}))
   };
 
   const matches = ProjectLiftData.tasks.slice(0,3).map((t,i)=>({id:'m'+i,taskId:t.id,title:t.title,requester:t.customer,status:'new',type:'project'}));

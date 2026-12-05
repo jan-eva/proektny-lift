@@ -856,7 +856,12 @@ window.ProjectLiftData = {
       "skills": [],
       "tags": [],
       "available": "уточняется",
-      "privacy": "Опыт и компетенции заполняет эксперт"
+      "privacy": "Опыт и компетенции заполняет эксперт",
+      "projectIds": [
+        "PL-EIBD-004",
+        "PL-PLASMA-005",
+        "PL-AI-006"
+      ]
     },
     {
       "id": "expert-8",
@@ -871,7 +876,12 @@ window.ProjectLiftData = {
       "skills": [],
       "tags": [],
       "available": "уточняется",
-      "privacy": "Опыт и компетенции заполняет эксперт"
+      "privacy": "Опыт и компетенции заполняет эксперт",
+      "projectIds": [
+        "PL-KPI-011",
+        "PL-YAR-001",
+        "PL-DEM-002"
+      ]
     },
     {
       "id": "expert-5",
@@ -886,7 +896,12 @@ window.ProjectLiftData = {
       "skills": [],
       "tags": [],
       "available": "уточняется",
-      "privacy": "Опыт и компетенции заполняет эксперт"
+      "privacy": "Опыт и компетенции заполняет эксперт",
+      "projectIds": [
+        "PL-DEM-002",
+        "PL-DON-003",
+        "PL-EIBD-004"
+      ]
     },
     {
       "id": "expert-4",
@@ -901,7 +916,12 @@ window.ProjectLiftData = {
       "skills": [],
       "tags": [],
       "available": "уточняется",
-      "privacy": "Опыт и компетенции заполняет эксперт"
+      "privacy": "Опыт и компетенции заполняет эксперт",
+      "projectIds": [
+        "PL-BIRTH-010",
+        "PL-KPI-011",
+        "PL-YAR-001"
+      ]
     },
     {
       "id": "expert-1",
@@ -916,7 +936,12 @@ window.ProjectLiftData = {
       "skills": [],
       "tags": [],
       "available": "уточняется",
-      "privacy": "Опыт и компетенции заполняет эксперт"
+      "privacy": "Опыт и компетенции заполняет эксперт",
+      "projectIds": [
+        "PL-YAR-001",
+        "PL-DEM-002",
+        "PL-DON-003"
+      ]
     },
     {
       "id": "expert-6",
@@ -931,7 +956,12 @@ window.ProjectLiftData = {
       "skills": [],
       "tags": [],
       "available": "уточняется",
-      "privacy": "Опыт и компетенции заполняет эксперт"
+      "privacy": "Опыт и компетенции заполняет эксперт",
+      "projectIds": [
+        "PL-PLASMA-005",
+        "PL-AI-006",
+        "PL-HR-007"
+      ]
     },
     {
       "id": "expert-3",
@@ -946,7 +976,12 @@ window.ProjectLiftData = {
       "skills": [],
       "tags": [],
       "available": "уточняется",
-      "privacy": "Опыт и компетенции заполняет эксперт"
+      "privacy": "Опыт и компетенции заполняет эксперт",
+      "projectIds": [
+        "PL-HR-007",
+        "PL-FAMILY-008",
+        "PL-MENTOR-009"
+      ]
     },
     {
       "id": "expert-7",
@@ -961,7 +996,12 @@ window.ProjectLiftData = {
       "skills": [],
       "tags": [],
       "available": "уточняется",
-      "privacy": "Опыт и компетенции заполняет эксперт"
+      "privacy": "Опыт и компетенции заполняет эксперт",
+      "projectIds": [
+        "PL-FAMILY-008",
+        "PL-MENTOR-009",
+        "PL-BIRTH-010"
+      ]
     }
   ]
 };
