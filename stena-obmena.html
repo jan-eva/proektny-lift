@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4762B6">
   <title>Стена обмена — интерактивный прототип</title>
-  <link rel="stylesheet" href="assets/site.css?v=20261205-tula">
+  <link rel="stylesheet" href="assets/site.css?v=20261205-resumes">
   <style>
     :root{
       --sky:#99C5E9; --blue:#4762B6; --violet:#605AA6; --coral:#DC5A5C;
@@ -490,12 +490,14 @@
 <div class="toast" id="toast"></div>
 
 <script src="assets/site-nav.js?v=20261205"></script>
-<script src="assets/project-data.js?v=20261205-tula"></script>
+<script src="assets/project-data.js?v=20261205-resumes"></script>
 <script>
-  const wallRequests = ProjectLiftData.tasks.filter(t=>['PL-YAR-001','PL-DEM-002','PL-DON-003'].includes(t.id)).map((t,i)=>({id:'a'+i,taskId:t.id,title:'Нужна команда: '+t.title,text:t.summary,author:ProjectLiftData.experts[i].name,initials:ProjectLiftData.experts[i].initials,area:t.tags[0],match:null}));
+  const exchangeAuthors = ['expert-2','expert-8','expert-5'].map(id=>ProjectLiftData.experts.find(e=>e.id===id));
+  const exchangeHelpers = ['expert-4','expert-1','expert-6'].map(id=>ProjectLiftData.experts.find(e=>e.id===id));
+  const wallRequests = ProjectLiftData.tasks.filter(t=>['PL-YAR-001','PL-DEM-002','PL-DON-003'].includes(t.id)).map((t,i)=>({id:'a'+i,taskId:t.id,title:'Нужна команда: '+t.title,text:t.summary,author:exchangeAuthors[i].name,initials:exchangeAuthors[i].initials,area:t.tags[0],match:null}));
   const wallData = {
     asks: wallRequests.filter(c=>c.taskId!=='PL-DON-003'),
-    gives: ProjectLiftData.tasks.filter(t=>['PL-YAR-001','PL-DEM-002','PL-DON-003'].includes(t.id)).map((t,i)=>({id:'g'+i,title:'Обсудим участие в проекте',text:t.title,author:ProjectLiftData.experts[i+3].name,initials:ProjectLiftData.experts[i+3].initials,area:t.tags[0],match:null})),
+    gives: ProjectLiftData.tasks.filter(t=>['PL-YAR-001','PL-DEM-002','PL-DON-003'].includes(t.id)).map((t,i)=>({id:'g'+i,title:'Обсудим участие в проекте',text:t.title,author:exchangeHelpers[i].name,initials:exchangeHelpers[i].initials,area:t.tags[0],match:null})),
     done: wallRequests.filter(c=>c.taskId==='PL-DON-003').map(c=>({...c,title:ProjectLiftData.tasks.find(t=>t.id===c.taskId).title}))
   };
 
@@ -505,7 +507,7 @@
 
   const experts = window.ProjectLiftData.experts;
 
-  const mentors = ProjectLiftData.experts.slice(0,3).map((e,i)=>({id:'mt'+i,initials:e.initials,name:e.name,role:'Демонстрационный профиль',topics:['Обсуждение проекта'],format:'По договорённости',availability:'Уточняется'}));
+  const mentors = ProjectLiftData.experts.slice(0,3).map((e,i)=>({id:'mt'+i,initials:e.initials,name:e.name,role:e.role,topics:['Обсуждение проекта'],format:'По договорённости',availability:'Уточняется'}));
   const menteeRequests = [
     {id:'mr1', initials:'МФ', name:'Михаил Фокин', topic:'Переход от исполнения к управлению командой', text:'Хочу разобрать, как перейти от роли исполнителя к руководителю проектной команды.', format:'Онлайн, раз в 2 недели'},
     {id:'mr2', initials:'СМ', name:'Светлана Москвина', topic:'Защита социального проекта перед инвесторами', text:'Нужен разбор презентации и аргументации эффекта перед финансирующей стороной.', format:'1–2 встречи'}
@@ -681,7 +683,7 @@
   document.addEventListener('rsv:role-change', e => applySharedRole(e.detail.role, e.detail.announce));
 
 </script>
-<script src="assets/wall-catalog.js?v=20261205"></script>
+<script src="assets/wall-catalog.js?v=20261205-resumes"></script>
 <script>
   renderStats();renderWall();renderMatches();renderProjects();renderExperts();renderRating();renderMentorship();
   RSVNav.initTopbar('stena-obmena');

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4762B6">
   <title>Проектный лифт — интерактивный прототип</title>
-  <link rel="stylesheet" href="assets/site.css?v=20261205-tula">
+  <link rel="stylesheet" href="assets/site.css?v=20261205-resumes">
   <style>
     :root {
       --sky: #99C5E9;
@@ -1066,7 +1066,7 @@
     </section>
 
     <section class="view" id="view-profile" hidden>
-      <div class="page-title"><div><span class="eyebrow" style="color:var(--blue)">мой профиль</span><h1>Евгений Моисеев — профиль эксперта</h1><p>Проверенные проекты, вклад в сообщество, компетенции, доступность и аудит потенциала.</p></div></div>
+      <div class="page-title"><div><span class="eyebrow" style="color:var(--blue)">мой профиль</span><h1>Евгений Моисеев — профиль эксперта</h1><p>Профессиональный опыт, проекты и компетенции; аудит и рекомендации для дальнейшего развития.</p></div></div>
 
       <nav class="segmented" aria-label="Разделы профиля" style="margin-top:16px;display:inline-flex">
         <button type="button" onclick="document.getElementById('expertProfileAnchor').scrollIntoView({behavior:'smooth',block:'start'})">Профиль</button>
@@ -1336,7 +1336,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/site-nav.js?v=20261205"></script>
-<script src="assets/project-data.js?v=20261205-tula"></script>
+<script src="assets/project-data.js?v=20261205-resumes"></script>
   <script>
     const tasks = window.ProjectLiftData.tasks;
 
@@ -1567,7 +1567,7 @@
 
   </script>
   <script>document.getElementById("projectSelect").innerHTML=tasks.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("");</script>
-  <script src="assets/lift-workspace.js?v=20261205-tula"></script>
+  <script src="assets/lift-workspace.js?v=20261205-resumes"></script>
   <script>
     document.addEventListener('click', e => {
       const nav = e.target.closest('[data-view]');
@@ -1617,16 +1617,22 @@
       ratingModal.classList.remove('open');ratingModal.setAttribute('aria-hidden','true');toast('Спасибо. Отзыв сохранён до взаимной публикации.');
     });
 
+    const ownExpertRecord = experts.find(e=>e.id==='expert-1');
     let expertProfile = {
-      bio: 'Расскажите о своём профессиональном опыте и предметной экспертизе.',
-      projects: []
+      bio: ownExpertRecord.bio || 'Расскажите о своём профессиональном опыте и предметной экспертизе.',
+      projects: JSON.parse(JSON.stringify(ownExpertRecord.portfolio || []))
     };
 
     function renderExpertProfile() {
+      ownExpertRecord.bio = expertProfile.bio;
+      ownExpertRecord.portfolio = expertProfile.projects;
       document.getElementById('expertBioText').textContent = expertProfile.bio;
-      document.getElementById('expertProjectsList').innerHTML = expertProfile.projects.length
-        ? expertProfile.projects.map(p => `<div class="portfolio-row"><span>${esc(p.title)} — <span style="color:var(--muted)">${esc(p.forWhom)}</span></span><strong>${esc(p.scale)}</strong></div>`).join('')
-        : '<p style="color:var(--muted);font-size:13px">Проекты пока не добавлены — заполните через «Редактировать профиль».</p>';
+      document.getElementById('expertProjectsList').innerHTML = (ownExpertRecord.profileNote ? `<p class="profile-context">${esc(ownExpertRecord.profileNote)}</p>` : '') + profileCasesHTML(expertProfile.projects);
+      document.querySelector('#expertProfileAnchor .profile-copy').innerHTML = `<span class="tag profile-source">${esc(ownExpertRecord.profileSource || 'Профиль эксперта')}</span><h2>${esc(ownExpertRecord.name)}</h2><p>${esc(ownExpertRecord.role)}</p><div class="skill-row">${ownExpertRecord.skills.slice(0,4).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`;
+      let section = document.getElementById('expertCareerSection');
+      if (!section) { section=document.createElement('section');section.id='expertCareerSection';section.className='card';section.style.cssText='padding:22px;margin-top:18px';document.getElementById('expertExperienceAnchor').after(section); }
+      section.innerHTML=`<h3>Профессиональные компетенции</h3><div class="skill-row">${ownExpertRecord.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>${expertCareerHTML(ownExpertRecord)}${ownExpertRecord.education?.length?`<h3>Образование и подготовка</h3><ul>${ownExpertRecord.education.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}`;
+      renderExperts();renderRolePrimary(currentRole);renderRoleSecondary(currentRole);
     }
 
     function renderProjectFormRows() {

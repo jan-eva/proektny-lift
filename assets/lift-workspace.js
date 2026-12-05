@@ -19,7 +19,15 @@ function taskCardHTML(task, compact=false) {
 }
 
 function expertCardHTML(expert) {
-  return `<article class="card directory-card"><div class="person-top"><div class="person-avatar">${esc(expert.initials)}</div><div><h3>${esc(expert.name)}</h3><p>Эксперт</p></div></div><p class="profile-pending">Профессиональный опыт и компетенции пока не указаны.</p><button class="btn btn-soft btn-small" data-expert-id="${expert.id}">Открыть профиль</button></article>`;
+  return `<article class="card directory-card expert-summary"><div class="person-top"><div class="person-avatar">${esc(expert.initials)}</div><div><h3>${esc(expert.name)}</h3><p>${esc(expert.resumeAvailable?expert.role:'Эксперт')}</p></div></div>${expert.resumeAvailable?`<span class="tag profile-source">${esc(expert.profileSource)}</span><p class="expert-summary-bio">${esc(expert.bio)}</p><div class="skill-row">${expert.skills.slice(0,4).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div><p class="source-note">${expert.portfolio.length} проектов и направлений опыта</p>`:'<p class="profile-pending">Профессиональный опыт и компетенции пока не указаны.</p>'}<button class="btn btn-soft btn-small" data-expert-id="${expert.id}">Открыть профиль</button></article>`;
+}
+
+function profileCasesHTML(items) {
+  if(!items?.length)return '<p class="source-note">Проекты пока не добавлены.</p>';
+  return items.map((p,i)=>`<details class="expert-case" ${i===0?'open':''}><summary>${esc(p.title)}</summary><dl><dt>Для кого</dt><dd>${esc(p.forWhom||'Не указан заказчик')}</dd>${p.period?`<dt>Период</dt><dd>${esc(p.period)}</dd>`:''}${p.role?`<dt>Роль</dt><dd>${esc(p.role)}</dd>`:''}${p.scale?`<dt>Масштаб</dt><dd>${esc(p.scale)}</dd>`:''}${p.status?`<dt>Формат / статус</dt><dd>${esc(p.status)}</dd>`:''}</dl>${p.result?`<p>${esc(p.result)}</p>`:''}</details>`).join('');
+}
+function expertCareerHTML(e) {
+  return e.career?.length?`<section class="expert-detail-section"><h3>Карьерный путь</h3>${e.career.map(c=>`<article class="expert-career"><strong>${esc(c.organization)}</strong><p>${esc(c.title)}</p><small>${esc(c.period)}</small><p>${esc(c.scope)}</p></article>`).join('')}</section>`:'';
 }
 
 function renderExperts() {
@@ -134,7 +142,8 @@ function openExpertProfile(id) {
   const e=experts.find(e=>e.id===id);if(!e)return;
   let dialog=document.getElementById('expertPublicDialog');
   if(!dialog){dialog=document.createElement('dialog');dialog.id='expertPublicDialog';dialog.className='expert-public-dialog';document.body.appendChild(dialog);dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close();});}
-  dialog.innerHTML=`<button class="btn btn-soft" style="float:right" onclick="this.closest('dialog').close()">Закрыть</button><div class="person-avatar">${e.initials}</div><h2>${esc(e.name)}</h2><p>Публичный профиль эксперта</p><h3>Практический опыт и проекты</h3><p>Пока не заполнены.</p><h3>Проекты в работе</h3><p class="source-note">Демонстрационный сценарий · не более трёх проектов</p>${projectsForExpert(e.id).map(p=>`<div class="portfolio-row"><span>${esc(p.title)}</span><button class="btn btn-soft btn-small" data-open-project="${p.id}">Открыть</button></div>`).join('')}<h3>Профессиональные компетенции</h3><p>Пока не указаны.</p><p class="source-note">Результаты аудита и индивидуальный план развития относятся к личной части профиля.</p>`;
+  dialog.setAttribute('aria-label',`Профиль: ${e.name}`);
+  dialog.innerHTML=`<button class="btn btn-soft expert-dialog-close" onclick="this.closest('dialog').close()">Закрыть</button><div class="person-avatar">${e.initials}</div><h2>${esc(e.name)}</h2><p>${esc(e.resumeAvailable?e.role:'Публичный профиль эксперта')}</p>${e.resumeAvailable?`<span class="tag profile-source">${esc(e.profileSource)}</span><section class="expert-detail-section"><h3>О себе как о специалисте</h3><p>${esc(e.bio)}</p>${e.highlights?.length?`<ul>${e.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}</section>`:''}<section class="expert-detail-section"><h3>Профессиональные компетенции</h3>${e.skills.length?`<div class="skill-row">${e.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`:'<p>Пока не указаны.</p>'}</section><section class="expert-detail-section"><h3>Практический опыт и проекты</h3>${e.profileNote?`<p class="profile-context">${esc(e.profileNote)}</p>`:''}${profileCasesHTML(e.portfolio)}</section>${expertCareerHTML(e)}${e.education?.length?`<section class="expert-detail-section"><h3>Образование и подготовка</h3><ul>${e.education.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>`:''}<section class="expert-detail-section"><h3>Проекты в работе на платформе</h3><p class="source-note">Демонстрационный сценарий · не более трёх проектов. Эти задачи не относятся к достижениям из резюме.</p>${projectsForExpert(e.id).map(p=>`<div class="portfolio-row"><span>${esc(p.title)}</span><button class="btn btn-soft btn-small" data-open-project="${p.id}">Открыть</button></div>`).join('')}</section><p class="source-note">Результаты аудита и индивидуальный план развития относятся к личной части профиля.</p>`;
   dialog.showModal();
 }
 
@@ -148,6 +157,7 @@ roleViews.expert.heroText='Выберите государственную за�
 roleViews.expert.nav.projects='Мои проекты';
 roleViews.expert.primaryText='Проекты из предоставленных материалов. Сначала Ярославская область, затем Тульская область.';
 roleViews.expert.secondaryTitle='Эксперты сообщества';
+roleViews.expert.secondaryText='В начале списка — эксперты с профессиональным опытом и проектами из предоставленных резюме.';
 
 document.addEventListener('click',e=>{
   const project=e.target.closest('[data-open-project]');if(project){e.preventDefault();openProject(project.dataset.openProject);}
